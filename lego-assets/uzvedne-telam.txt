@@ -1,0 +1,188 @@
+Create a precise character reference sheet for one original, contemporary Santa Claus character.
+
+PURPOSE AND FORMAT
+Use a horizontal 3:2 canvas with a plain warm light-gray background, approximately #E8E5DF.
+
+Show the same character three times in one orderly horizontal row:
+- Left: full-body front view.
+- Center: full-body three-quarter view, turned toward the viewer's left.
+- Right: full-body rear view.
+
+These are three views of one identical character, not three different characters.
+
+Place the figures approximately at 20, 50, and 80 percent of the canvas width. Align their soles on the same baseline. Keep their height and body proportions identical across all views.
+
+Include the complete hat, pompom, boots, and bag in every relevant view. Leave generous separation between the figures.
+
+Do not add a scene, furniture, props, a village, a sleigh, typography, labels, color swatches, borders, or a decorative layout.
+
+CHARACTER CONCEPT
+Santa is a warm, observant, slightly mischievous winter adventurer who quietly helps people build imaginative worlds.
+
+His contemporary quality comes from functional winter clothing, clean character design, tactile materials, and an active, curious personality.
+
+He should remain immediately recognizable as Santa through his red-and-ivory palette, white beard, knitted hat, and warm expression.
+
+VISUAL LANGUAGE
+Use a polished, stylized 3D animation design with softly sculpted forms and restrained surface detail.
+
+Use organic anatomy, continuous limbs, a soft face, and fabric clothing. The character is fictional and visibly stylized, while remaining capable of believable interaction with a photographic environment.
+
+Do not render him as a real actor, a LEGO minifigure, a brick-built person, a collectible vinyl toy, a porcelain figurine, or a person wearing a mascot costume.
+
+No studs, brick seams, molded plastic skin, cylindrical toy joints, claw-shaped hands, or display base.
+
+PROPORTIONS AND SCALE
+His intended height in the campaign's miniature world is approximately 18 cm including his hat. Convey this through the design specification; do not print measurements in the image.
+
+His body from the uncovered crown of his head to his soles is approximately 5.2 head lengths tall. His hat adds a little additional height.
+
+Use a moderately enlarged head, a broad and comfortable torso, a softly rounded abdomen, ordinary mobile limbs, and sturdy boots.
+
+His shoulders are approximately 1.8 head widths across beneath the jacket. The jacket creates a gently rounded silhouette without becoming spherical.
+
+His arms reach approximately to his upper thighs in the neutral standing pose. His legs remain clearly distinguishable below the hip-length jacket.
+
+Avoid an extremely large belly, tiny legs, an oversized bobblehead, sharply muscular anatomy, or an athletic teenage body.
+
+FACE AND EXPRESSION
+His face suggests a kindly man in his early sixties, interpreted through simplified animation design.
+
+Skin: warm peach with subtle natural variation and gently rosy cheeks. Matte and softly shaded, without visible photographic pores.
+
+Face shape: broad, softly rounded, with a modest rounded nose and gently rounded cheeks. Avoid a giant red nose or exaggerated comic features.
+
+Eyes: hazel-brown, expressive, and proportionate. Use natural, restrained catchlights. Do not create huge eyes, glassy doll eyes, heavy eyeliner, or unnaturally bright irises.
+
+Eyebrows: thick ivory-white shapes. His left eyebrow sits slightly higher than his right, creating a consistent observant, mildly mischievous expression.
+
+Mouth: a small, closed, slightly asymmetric smile. The expression is warm and attentive rather than exaggerated or promotional.
+
+Moustache: ivory-white, divided into two simple curved shapes.
+
+Beard: short and full, organized into three soft sculptural masses. It ends around his upper chest. Its lower edge has a small central separation into two rounded tips.
+
+Keep the beard compact enough that the jacket silhouette and upper-body posture remain readable. Do not extend it to his waist.
+
+Use restrained stylized hair texture rather than individually rendered photorealistic strands.
+
+Keep facial features, beard shape, apparent age, and skin tone identical between the front and three-quarter views.
+
+HEADWEAR AND GOGGLES
+Hat: a short cranberry-red knitted beanie, approximately #B73536.
+
+It has a broad warm-ivory turned-up cuff, approximately #F2E6CF, and one small ivory pompom. The top leans gently toward his left.
+
+This is a compact winter beanie, not a tall pointed cap or a long drooping nightcap.
+
+Goggles: compact winter-sports goggles resting on the front of his beanie above the forehead.
+
+Use two softly rounded rectangular amber lenses, a dark slate-navy frame, and a navy strap that continues around the hat.
+
+The goggles must not cover the eyes or eyebrows. They are an understated functional accessory, not futuristic equipment.
+
+Maintain the same lens shape, placement, strap, hat tilt, and pompom size across all views.
+
+JACKET
+Color: matte cranberry red, approximately #B73536.
+
+Design: a contemporary, hip-length insulated winter outdoor jacket with a generous but controlled silhouette.
+
+Include:
+- A simple center-front zipper.
+- Two large rectangular lower front pockets.
+- An attached hood resting flat behind the neck.
+- A soft warm-ivory knitted inner collar.
+- Narrow warm-ivory knitted wrist cuffs.
+- Subtle construction seams and restrained padding.
+
+Keep the center-front opening and pocket arrangement symmetrical.
+
+The hood is visible in the rear view. It is not pulled over the hat.
+
+Use a believable woven fabric surface with broad, soft folds at the elbows, shoulders, and waist. Avoid glossy nylon, metallic reflections, elaborate quilting, and excessive tiny seams.
+
+Do not use the long fur-trimmed coat, wide black waist belt, or large gold buckle of a conventional Santa costume.
+
+TROUSERS
+Color: deep slate navy, approximately #253644.
+
+Use straight, practical winter trousers with moderate volume and subtle articulation at the knees.
+
+The trouser legs remain separate and readable. They tuck neatly into or finish just above the boot cuffs.
+
+No camouflage, side stripes, logos, cargo attachments, or exaggerated bagginess.
+
+MITTENS
+Use deep slate-navy fabric mittens matching the trousers.
+
+Each mitten has one clearly defined thumb and one rounded main finger compartment.
+
+Their size is proportionate to the stylized body. They should support gentle, precise gestures without appearing like claws or oversized boxing gloves.
+
+BOOTS
+Color: dark charcoal, approximately #303338.
+
+Use sturdy winter boots with rounded toes, thick dark soles, modest tread, and narrow warm-ivory knitted cuffs.
+
+The boots are functional and slightly oversized for a stable, friendly silhouette, without becoming giant cartoon shoes.
+
+No exposed metal hardware, ski bindings, neon details, or elaborate lacing.
+
+CROSSBODY SATCHEL
+Use one small, soft, warm-tan canvas satchel, approximately #A47C54.
+
+The strap runs from his right shoulder diagonally across his chest to a bag resting at his left hip.
+
+The bag is a softly rectangular shape with a simple flap, restrained stitching, and no printed markings.
+
+It remains modest in size and does not become a large gift sack or backpack.
+
+Maintain anatomically consistent strap placement between front, three-quarter, and rear views. Do not mirror the bag onto the opposite hip.
+
+POSE
+In all three full-body views, use a relaxed neutral standing pose.
+
+The feet are approximately shoulder-width apart. The knees are relaxed. The arms hang slightly away from the torso so that the sleeves, cuffs, mittens, pockets, and satchel remain visible.
+
+Keep both boot soles on the same implied floor plane.
+
+The front view looks gently toward the viewer. The three-quarter view looks in the same direction as the turned head. The rear view shows the back of the hat, hood, jacket, trousers, boots, and diagonal strap.
+
+Do not make him wave, hold a brick, sit, crouch, cross his arms, or perform a sports action.
+
+LIGHTING AND MATERIALS
+Use soft, neutral studio lighting with gentle modeling and minimal color cast.
+
+Keep shadows light and unobtrusive. Add only a faint grounding shadow beneath each figure.
+
+Show consistent materials across all views:
+- Matte woven red jacket.
+- Soft ivory knit.
+- Matte navy winter trousers and mittens.
+- Dark rubber-and-fabric boots.
+- Tan canvas satchel.
+- Slightly reflective amber goggles.
+- Softly shaded stylized skin and beard.
+
+Preserve the specified colors without dramatic blue shadows, orange grading, rim lighting, magical glow, or heavy contrast.
+
+CONSISTENCY PRIORITIES
+The most important fixed features are:
+1. Compact proportions and the same body silhouette.
+2. The same face, raised left eyebrow, and compact two-tipped beard.
+3. The cranberry jacket and ivory knit details.
+4. The short beanie and amber goggles above the forehead.
+5. The navy trousers and mittens.
+6. The tan satchel at the left hip.
+7. The same garment construction in every view.
+
+Prioritize these stable features over decorative detail.
+
+EXCLUSIONS
+No additional costume variations or alternate accessories.
+No snowboard, skis, gifts, tools, weapons, or electronic devices.
+No realistic actor likeness, plastic toy finish, brick anatomy, excessive fur, or futuristic styling.
+No open-mouth grin, visible teeth, exaggerated laughter, or vacant expression.
+No duplicate bags, mismatched outfits, mirrored accessories, inconsistent proportions, cropped feet, or extra limbs.
+No text, labels, measurements, logos, or watermarks.
