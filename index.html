@@ -241,6 +241,11 @@
         <p id="greeting" class="greeting"></p>
         <h1 id="menu-title" tabindex="-1">Izvēlies konspektu</h1>
         <div class="choices">
+          <button id="rs-project" class="choice" type="button">
+            <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            <span><strong>Rīgas satiksmes projekta priekšlikums</strong>
+            <small>Projektu vadīšana (2. grupa)</small></span>
+          </button>
           <button id="project" class="choice" type="button">
             <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></span>
             <span><strong>Projektu vadība</strong>
@@ -479,6 +484,7 @@
           }
         }
 
+        $("rs-project").addEventListener("click", () => openMaterial("rigas-satiksme-projekts.html"));
         $("project").addEventListener("click", () => openMaterial("projektu-vadiba-konspekts.html"));
         $("sales").addEventListener("click", () => openMaterial("precu-realizacijas-vadiba.html"));
         $("pums").addEventListener("click", () => openMaterial("PUMS-prezentacija.html"));

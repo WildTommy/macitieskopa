@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latvijas Universitātes 2. grupas projekta priekšlikums pasažieru uzskaites un biļešu reģistrācijas sistēmu integrācijai.">
+  <title>Rīgas satiksme | 2. grupas projekta priekšlikums</title>
+  <style>
+    html:not([data-study-access]) {
+      visibility: hidden !important;
+    }
+  </style>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=index.html?login=required" />
+  </noscript>
+  <script>
+    (() => {
+      const AUTH = "macibas.auth.v1";
+      const ENTRY = "macibas.entry.v1";
+
+      function checkAccess() {
+        let allowed = false;
+        try {
+          const auth = JSON.parse(sessionStorage.getItem(AUTH) || "null");
+          const validUser =
+            auth &&
+            typeof auth.id === "string" &&
+            auth.id.length === 32 &&
+            ["Toms", "Arta", "Gabriēla"].includes(auth.name);
+          const url = new URL(location.href);
+          const entryToken = url.searchParams.get("entry");
+
+          if (validUser && entryToken) {
+            const entry = JSON.parse(sessionStorage.getItem(ENTRY) || "null");
+            allowed = !!(
+              entry &&
+              entry.token === entryToken &&
+              entry.session === auth.id &&
+              entry.path === location.pathname &&
+              Number.isFinite(entry.expires) &&
+              entry.expires > Date.now()
+            );
+
+            if (allowed) {
+              // Vienreizējo ieejas atļauju patērē; pārlādei saglabā vēstures ierakstu.
+              sessionStorage.removeItem(ENTRY);
+              url.searchParams.delete("entry");
+              history.replaceState(
+                {
+                  ...history.state,
+                  macibasAccess: {
+                    session: auth.id,
+                    path: location.pathname,
+                  },
+                },
+                "",
+                url.href,
+              );
+            }
+          } else if (validUser) {
+            const grant = history.state && history.state.macibasAccess;
+            allowed = !!(
+              grant &&
+              grant.session === auth.id &&
+              grant.path === location.pathname
+            );
+          }
+        } catch {
+          allowed = false;
+        }
+
+        document.documentElement.toggleAttribute(
+          "data-study-access",
+          allowed,
+        );
+        if (!allowed) {
+          try {
+            sessionStorage.removeItem(AUTH);
+            sessionStorage.removeItem(ENTRY);
+          } catch {}
+          location.replace("index.html?login=required");
+        }
+      }
+
+      window.addEventListener("pagehide", () => {
+        document.documentElement.removeAttribute("data-study-access");
+      });
+      window.addEventListener("pageshow", checkAccess);
+      checkAccess();
+    })();
+  </script>
+  <style>
+    :root {
+      --blue: #102b57;
+      --dark: #091c3b;
+      --muted: #435774;
+      --lime: #c4e86c;
+      --green: #edf6d9;
+      --paper: #f7f9fc;
+      --line: #cbd6e5;
+      --scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--dark); color: var(--blue); font-family: Arial, "Segoe UI", sans-serif; }
+    button, .back { font: inherit; }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #a9d647; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .deck { padding: 28px 20px 116px; }
+    .slide { max-width: 1440px; margin: 0 auto 30px; scroll-margin-top: 20px; }
+    .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); }
+    .canvas {
+      position: absolute; inset: 0 auto auto 0; width: 1440px; height: 810px; padding: 65px 76px 72px;
+      transform: scale(var(--scale)); transform-origin: top left; overflow: hidden; background: var(--paper);
+      display: flex; flex-direction: column;
+    }
+    .canvas::before { content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: linear-gradient(90deg, var(--lime) 0 25%, var(--blue) 25%); }
+    .canvas h1, .canvas h2, .canvas h3, .canvas p, .canvas ul, .canvas dl, .canvas figure, .canvas blockquote { margin: 0; }
+    .canvas h1 { font-size: 68px; line-height: 1.01; letter-spacing: -.032em; max-width: 1050px; }
+    .canvas h2 { font-size: 56px; line-height: 1.06; letter-spacing: -.025em; margin-bottom: 27px; }
+    .canvas h3 { font-size: 29px; line-height: 1.12; letter-spacing: -.018em; }
+    .canvas p, .canvas li, .canvas dd { font-size: 25px; line-height: 1.27; }
+    .canvas a { color: inherit; }
+    .canvas .kicker { font-size: 19px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 13px; }
+    .canvas .lead { font-size: 31px; line-height: 1.22; }
+    .canvas .small { font-size: 18px; line-height: 1.28; }
+    .canvas .muted { color: var(--muted); }
+    .canvas footer { position: absolute; bottom: 28px; right: 76px; color: var(--muted); font-size: 17px; font-variant-numeric: tabular-nums; }
+    .two, .three { display: grid; gap: 25px; }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .panel { background: white; border: 1px solid var(--line); padding: 23px 26px; border-radius: 12px; }
+    .panel h3 + p, .panel h3 + ul, .panel p + p { margin-top: 12px; }
+    .panel ul { padding-left: 24px; }
+    .panel li + li { margin-top: 8px; }
+    .green { background: var(--green); border-color: #b6d485; }
+    .callout { padding: 17px 22px; border-left: 7px solid #84ad35; background: var(--green); }
+    .canvas .callout p, .canvas p.callout { font-size: 23px; }
+    .space { margin-top: 25px !important; }
+    .dark { background: var(--blue); color: white; }
+    .dark footer, .dark .muted { color: #d3dfef; }
+    .dark .kicker { color: var(--lime); }
+    .dark::before { background: var(--lime); }
+    .cover h1, .cover > p, .cover .authors { position: relative; z-index: 1; }
+    .cover .kicker { margin-bottom: 26px; }
+    .cover .authors { margin-top: 39px; display: grid; gap: 8px; }
+    .cover .authors p { font-size: 27px; font-weight: 620; }
+    .cover h1 span { display: block; color: var(--lime); }
+    .routes { position: absolute; right: 0; top: 0; width: 430px; height: 770px; overflow: hidden; opacity: .78; }
+    .routes i { position: absolute; border: 10px solid #5b7aaa; border-right: 0; border-top: 0; border-radius: 0 0 0 145px; width: 380px; height: 535px; right: -104px; top: -25px; }
+    .routes i:nth-child(2) { border-color: var(--lime); height: 470px; width: 325px; right: -94px; }
+    .routes i:nth-child(3) { border-color: #5b7aaa; height: 405px; width: 270px; right: -84px; }
+    .routes b { position: absolute; top: 245px; right: 214px; width: 29px; height: 29px; border: 8px solid var(--lime); background: var(--blue); border-radius: 50%; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; padding: 23px 0; border-block: 1px solid var(--line); }
+    .metric strong { display: block; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; margin-bottom: 8px; }
+    .metric + .metric { padding-left: 24px; border-left: 1px solid var(--line); }
+    .metric p { font-size: 21px; }
+    .mind-root { align-self: center; background: var(--blue); color: white; border-radius: 9px; padding: 15px 25px; text-align: center; }
+    .mind-branches { position: relative; padding-top: 37px; }
+    .mind-branches::before { content: ""; position: absolute; top: 0; height: 19px; left: 50%; border-left: 2px solid #7d92ac; }
+    .mind-branches::after { content: ""; position: absolute; top: 18px; left: 16%; right: 16%; border-top: 2px solid #7d92ac; }
+    .mind-branches > div { position: relative; }
+    .mind-branches > div::before { content: ""; position: absolute; top: -20px; left: 50%; height: 19px; border-left: 2px solid #7d92ac; }
+    .mind-branches h3 { font-size: 25px; min-height: 59px; }
+    .mind-branches li { font-size: 22px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 23px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--blue); color: white; line-height: 1.14; }
+    tbody tr:nth-child(even) { background: #eaf0f8; }
+    tbody th { font-weight: 640; }
+    .ranking tr:first-child { background: var(--green); }
+    .ranking td, .ranking thead th:not(:first-child) { text-align: center; }
+    .ranking thead th { font-size: 19px; }
+    .ranking tbody th { width: 44%; }
+    .target { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; margin-bottom: 25px; padding: 18px 24px; }
+    .target strong { font-size: 71px; letter-spacing: -.07em; line-height: 1; }
+    .targets h3 { font-size: 26px; min-height: 60px; }
+    .targets .value { color: var(--blue); font-size: 45px; font-weight: 780; margin: 8px 0; line-height: 1; }
+    .targets p { font-size: 22px; }
+    .alternatives h3 { min-height: 70px; }
+    .letter { display: inline-grid; place-items: center; margin-bottom: 17px; width: 53px; height: 53px; background: var(--blue); color: white; border-radius: 50%; font-size: 27px; font-weight: 780; }
+    .alternatives .small { margin-top: 18px; }
+    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .flow > div { position: relative; padding: 23px 24px; min-height: 200px; border-top: 5px solid var(--blue); background: white; }
+    .flow > div:last-child { background: var(--green); border-color: #84ad35; }
+    .flow > div:not(:last-child)::after { content: "→"; position: absolute; right: -28px; top: 40%; font-size: 28px; color: var(--blue); }
+    .flow h3 { font-size: 26px; margin-bottom: 10px; }
+    .flow p { font-size: 23px; }
+    .case { display: grid; grid-template-columns: 1fr 1.23fr; align-items: center; gap: 25px; }
+    .case .figures { display: flex; gap: 22px; }
+    .case .figures strong { display: block; font-size: 43px; line-height: 1; }
+    .case .figures p { font-size: 20px; margin: 0; }
+    .compare h2 { margin-bottom: 19px; }
+    .compare table { font-size: 22px; }
+    .compare td, .compare th { padding: 7px 15px; }
+    .compare td { width: 28%; }
+    .compare tbody td.best { font-weight: 750; background: var(--green); }
+    .decision-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+    .decision-metrics > div { border-block: 1px solid #7190b5; padding: 31px 0; }
+    .decision-metrics strong { display: block; font-size: 49px; color: var(--lime); letter-spacing: -.045em; margin-bottom: 5px; }
+    .decision-metrics p { font-size: 22px; }
+    .timeline { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 25px; margin-top: 30px; border-top: 4px solid #7b99bd; padding-top: 28px; }
+    .timeline > div { position: relative; }
+    .timeline > div::before { content: ""; position: absolute; top: -40px; left: 0; border: 5px solid #68942d; background: var(--paper); border-radius: 50%; width: 21px; height: 21px; }
+    .timeline h3 { font-size: 26px; margin-bottom: 8px; }
+    .timeline p { font-size: 21px; }
+    .results { list-style: none; padding: 0; }
+    .results li { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: baseline; padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .results li strong { font-size: 27px; }
+    .notes { background: #e7eef9; color: var(--dark); padding: 16px 24px; font-size: 16px; line-height: 1.45; }
+    .notes p { margin: 7px 0 0; }
+    .controls {
+      position: fixed; z-index: 2; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: max-content; max-width: calc(100vw - 20px);
+      border: 1px solid #667d9e; padding: 6px; border-radius: 11px; background: #122a4d; color: white; box-shadow: 0 3px 14px #0005;
+    }
+    .controls button, .controls select, .controls .back {
+      background: #233f66; color: white; border: 1px solid transparent; border-radius: 6px; padding: 7px 9px;
+      min-height: 34px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .controls button:hover:not(:disabled), .controls .back:hover { border-color: #bac9dc; }
+    .controls button:disabled { opacity: .46; cursor: default; }
+    .controls #present, #notes[aria-pressed="true"] { background: var(--lime); color: #172f49; font-weight: 700; }
+    .controls select { width: 80px; }
+    .progress { position: fixed; inset: 0 auto auto 0; height: 3px; z-index: 2; background: var(--lime); }
+    .help, .message { position: fixed; bottom: calc(var(--bar, 50px) + 22px); right: 12px; z-index: 2; margin: 0; background: white; color: var(--dark); padding: 15px 20px; border: 1px solid var(--line); border-radius: 8px; max-width: calc(100vw - 24px); font-size: 14px; line-height: 1.65; }
+    .help p { margin: 4px 0; }
+    .presenting .deck {
+      height: 100dvh; padding: 8px 8px calc(var(--bar, 50px) + 20px);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .presenting .slide { width: min(100%, calc((100dvh - var(--bar, 50px) - 28px - var(--note-room, 0px)) * 16 / 9)); max-width: none; margin: 0; }
+    .presenting .slide:not(.active) { display: none; }
+    .presenting.notes-visible { --note-room: min(20dvh, 132px); }
+    .presenting .notes { height: var(--note-room); overflow: auto; }
+    @media (max-width: 600px) {
+      .deck { padding-inline: 8px; }
+      .slide { margin-bottom: 16px; }
+      .controls { gap: 4px; padding: 5px; }
+      .notes { padding: 12px; }
+    }
+    @page { size: 15in 8.4375in; margin: 0; }
+    @media print {
+      body { background: white; }
+      .controls, .help, .message, .progress, .notes { display: none !important; }
+      .deck, .presenting .deck { display: block; height: auto; overflow: visible; padding: 0; }
+      .slide, .presenting .slide, .presenting .slide:not(.active) { display: block; width: 1440px; margin: 0; break-after: page; }
+      .slide:last-child { break-after: auto; }
+      .canvas { transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Projekta prezentācijas slaidi">
+    <article class="slide" id="slide-1" aria-labelledby="heading-1">
+      <div class="frame"><section class="canvas dark cover">
+        <p class="kicker">Latvijas Universitāte<br>Projektu vadīšana</p>
+        <h1 id="heading-1">Automātiskās pasažieru uzskaites un elektroniskās biļešu reģistrācijas sistēmu integrācija <span>RPSIA “Rīgas satiksme”</span></h1>
+        <div class="routes" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <p class="lead space">2. grupas projekta priekšlikums</p>
+    <div class="authors"><p>Arta Lazdāne</p><p>Markuss Jānis Brūmelis-Riekstiņš</p><p>Toms Vildžūns</p></div>
+        <footer aria-label="Slaida numurs">01 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Arta Lazdāne (0:45 min)</strong>
+        <p>Iepazīstini ar komandu un nosauc projekta priekšlikumu. Projekta pamatjautājums ir, kā uzlabot pasažieru plūsmas un braucienu reģistrācijas uzskaiti, izmantojot uzņēmumā jau pieejamos datus. Īsi ieskicē secību: problēma un mērķi, alternatīvas, salīdzinājums un priekšlikums.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-2" aria-labelledby="heading-2">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Esošā situācija</p>
+        <h2 id="heading-2">Pētījuma tvērums un situācija</h2>
+        <div class="two"><div class="panel "><h3>Pētījuma objekts</h3><p>Rīgas pašvaldības SIA “Rīgas satiksme”</p></div>
+    <div class="panel "><h3>Pētījuma priekšmets</h3><p>Pasažieru plūsmas monitoringa uzlabošanas sistēmas</p></div></div>
+    <div class="metrics space" aria-label="2025. gada rādītāji">
+      <div class="metric"><strong>118,49 milj.</strong><p>pārvadāto pasažieru 2025. gadā</p></div>
+      <div class="metric"><strong>288 443</strong><p>biļešu pārbaudes</p></div>
+      <div class="metric"><strong>44 717</strong><p>pārbaudēs konstatēti pasažieri bez derīgas biļetes</p></div>
+    </div>
+    <p class="callout space"><strong>Datu plaisa.</strong> Biļešu validācija uzrāda reģistrētos braucienus. Skaitītāji uzrāda iekāpšanu un izkāpšanu. Kopīgai analīzei šie dati jāsasaista ar reisu un pieturu.</p>
+        <footer aria-label="Slaida numurs">02 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Arta Lazdāne (1:15 min)</strong>
+        <p>Nosauc objektu un priekšmetu. Trīs skaitļi parāda pakalpojuma un kontroles mērogu. Pārbaudēs atklāto gadījumu skaits ir atkarīgs no kontroles aptvēruma. Tas pats par sevi neļauj spriest par visu braucienu reģistrācijas līmeni. Paskaidro, kāpēc e-talona validācija nesniedz informāciju par izkāpšanas pieturu un kā skaitītāji papildina šo informāciju.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-3" aria-labelledby="heading-3">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Pamatproblēma</p>
+        <h2 id="heading-3">Kāpēc uzskaites dati ir nepilnīgi?</h2>
+        <div class="mind-root"><h3>Nepietiekami precīzi dati par pasažieru plūsmu un reģistrāciju</h3></div>
+    <div class="three mind-branches"><div class="panel green"><h3>Nepilnīga braucienu reģistrācija</h3><ul><li>Reģistratoru un sakaru traucējumi</li><li>Neskaidra biļetes iegādes un reģistrācijas kārtība</li><li>Zema motivācija reģistrēt jau apmaksātu braucienu</li></ul></div>
+    <div class="panel "><h3>Uzskaites tehnoloģiju atšķirības</h3><ul><li>Savstarpēji nesavietojamas uzskaites sistēmas</li><li>Uzskaites aprīkojuma tehniskie ierobežojumi</li></ul></div>
+    <div class="panel "><h3>Ierobežoti kontroles resursi un mehānismi</h3><ul><li>Ierobežota kontrolieru kapacitāte</li><li>Datu aizsardzības prasības izsekošanai un kontrolei</li><li>Brīva piekļuve transportam</li></ul></div></div>
+    <p class="callout space">Sekas ir nepilnīgi dati par noslodzi, grūtāk mērķēt pārbaudes un pamatot reisu plānošanas lēmumus.</p>
+        <footer aria-label="Slaida numurs">03 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Arta Lazdāne (1:20 min)</strong>
+        <p>Izstaigā trīs prāta kartes zarus. Pirmajā nošķir situāciju, kad biļete ir apmaksāta, bet brauciens nav reģistrēts, no brauciena, kuram biļete nav iegādāta. Otrajā skaidro, ka biļešu sistēmas dod dažādus datu ierakstus. Trešajā izcel ierobežoto pārbaudes kapacitāti un to, ka kontroles datus nevar vispārināt uz visu tīklu.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-4" aria-labelledby="heading-4">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Cēloņu ranžēšana</p>
+        <h2 id="heading-4">Prioritāte ir braucienu reģistrācija</h2>
+        <table class="ranking" aria-label="Pamatproblēmas cēloņu ranžēšana">
+    <thead><tr><th scope="col">Cēlonis</th><th scope="col">Svarīgums</th><th scope="col">Steidzamība</th><th scope="col">Iekšējā<br>ietekme</th><th scope="col">Ārējā<br>ietekme</th><th scope="col">Tendence</th><th scope="col">Kopā</th></tr></thead>
+    <tbody><tr><th scope="row">Nereģistrēti braucieni un nepilnīga reģistrācija</th><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><strong>15</strong></td></tr>
+    <tr><th scope="row">Kontroles resursu un mehānismu trūkums</th><td>2</td><td>2</td><td>3</td><td>1</td><td>2</td><td>10</td></tr>
+    <tr><th scope="row">Pasažieru uzskaites tehnoloģiju izmantošanas atšķirības</th><td>2</td><td>1</td><td>3</td><td>1</td><td>2</td><td>9</td></tr></tbody>
+    </table>
+    <p class="callout space"><strong>Konkrētā problēma.</strong> Nereģistrēti braucieni un nepilnīga braucienu reģistrācija. Cēlonis saņēma augstāko vērtējumu visos piecos kritērijos.</p>
+        <footer aria-label="Slaida numurs">04 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Arta Lazdāne (1:00 min)</strong>
+        <p>Izskaidro piecus kritērijus un ballu summu. Katru kritēriju vērtē skalā no 1 līdz 3. Izvēlētā problēma tieši samazina reģistrācijas datu pilnīgumu, tāpēc ietekmē gan uzskaiti, gan pārbaudes un plānošanu. Tā ir darba autoru ranžēšana. Noslēdz ar pāreju Markusam pie mērķiem.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-5" aria-labelledby="heading-5">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Projekta mērķi</p>
+        <h2 id="heading-5">Kā mērīsim rezultātu?</h2>
+        <p class="lead" style="margin-bottom:20px"><strong>Vispārējais mērķis</strong> ir uzlabot pasažieru plūsmas un braucienu uzskaites datu precizitāti.</p>
+    <div class="target panel green"><strong>−10%</strong><p><b>Konkrētais mērķis</b> ir līdz <b>2029. gada 1. septembrim</b> samazināt nereģistrēto braucienu īpatsvaru vismaz par 10% pret sākotnējo līmeni.</p></div>
+    <div class="three targets"><div class="panel "><h3>Mērķēt kontroles resursus</h3><p class="value">+10%</p><p>Pārbaužu īpatsvars riska reisos vai posmos pret sākotnējo līmeni.</p><p class="small muted">Kontrolieru grafiki un pārbaužu uzskaite.</p></div>
+    <div class="panel "><h3>Atpazīt riska reisus un posmus</h3><p class="value">≥ 2</p><p>Identificēšanas veidi vai kontroles mehānismi.</p><p class="small muted">Skaitīšanas un braucienu reģistrācijas dati.</p></div>
+    <div class="panel "><h3>Uzlabot reģistrācijas disciplīnu</h3><p class="value">≥ 70%</p><p>Pasažieru reģistrācijas disciplīnas pašvērtējums.</p><p class="small muted">Pasažieru aptaujas pirms un pēc ieviešanas.</p></div></div>
+        <footer aria-label="Slaida numurs">05 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Markuss Jānis Brūmelis-Riekstiņš (1:15 min)</strong>
+        <p>Pasaki, ka 10% ir relatīvs samazinājums pret sākotnējo līmeni. Bāzes līmenis jāfiksē priekšizpētē, lai turpmāk salīdzinātu līdzīgus reisus un laika periodus. Izskaidro trīs papildrādītājus un to avotus. Aptauja rāda pašvērtējumu, tāpēc to lieto kopā ar uzskaiti un pārbaudēm.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-6" aria-labelledby="heading-6">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Sākotnējā atlase</p>
+        <h2 id="heading-6">Trīs alternatīvas</h2>
+        <div class="three alternatives"><div class="panel"><span class="letter">A</span><h3>Skaitītāju un e-talona datu integrācija</h3><p>Sasaista esošos datus, lai noteiktu riska reisus un mērķētu pārbaudes.</p><p class="small"><strong>Padziļināti vērtēta.</strong> Sākotnējā izmaksu kategorija — vidēja.</p></div>
+    <div class="panel"><span class="letter">B</span><h3>Jauna biļešu un rezervāciju sistēma</h3><p>Vienā sistēmā apvieno biļetes, brauciena plānošanu un sēdvietu rezervāciju.</p><p class="small"><strong>Padziļināti vērtēta.</strong> Sākotnējā izmaksu kategorija — vidēja.</p></div>
+    <div class="panel"><span class="letter">C</span><h3>Slēgtas gaidīšanas zonas pieturās</h3><p>Izvēlētās pieturās braukšanas tiesības pārbauda pie ieejas zonā.</p><p class="small"><strong>Sākotnējā atlasē.</strong> Augstas būvizmaksas, lokāls pārklājums, rindu un piekļūstamības riski.</p></div></div>
+    <p class="callout space">A izmanto esošās tehnoloģijas, savukārt B papildus piedāvā vienotu biļešu procesu un jaunus datus par sēdvietu izmantošanu.</p>
+        <footer aria-label="Slaida numurs">06 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Markuss Jānis Brūmelis-Riekstiņš (1:00 min)</strong>
+        <p>Nosauc katras alternatīvas galveno principu. A salīdzina pasažieru plūsmu ar validācijām, B rada praktisku stimulu reģistrēt braucienu, bet C pārceļ pārbaudi uz ieeju pieturas zonā. C aptver tikai aprīkotās pieturas, turklāt vārti var pārcelt drūzmēšanos no transporta uz pieturu. Tāpēc detalizēti salīdzinātas A un B.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-7" aria-labelledby="heading-7">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">A alternatīvas gala produkts</p>
+        <h2 id="heading-7">Vienota monitoringa platforma</h2>
+        <div class="flow"><div><h3>Datu avoti</h3><p>Durvju skaitītāji uzskaita iekāpšanu un izkāpšanu. Validatori fiksē reģistrācijas, GPS sasaista tās ar pieturu.</p></div>
+    <div><h3>Datu validēšana un salīdzināšana</h3><p>Salīdzina pēc transportlīdzekļa, maršruta, reisa, pieturas un laika. Ņem vērā mērījumu kļūdas.</p></div>
+    <div><h3>Pārskati un paziņojumi</h3><p>Dispečeri redz plūsmu un piepildījumu. Kontroles dienests saņem paziņojumus par paaugstināta riska reisiem.</p></div></div>
+    <div class="panel case space">
+      <div><h3>Pieturas piemērs</h3><p class="small muted">Ilustratīvi dati vienam reisam</p></div>
+      <div class="figures"><p><strong>20</strong>iekāpušie</p><p><strong>15</strong>reģistrācijas</p><p><strong>5</strong>starpība</p></div>
+    </div>
+    <p class="callout space">Starpība ir signāls pārbaudei. Pārkāpumu apstiprina biļešu kontrolē.</p>
+        <footer aria-label="Slaida numurs">07 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Markuss Jānis Brūmelis-Riekstiņš (1:20 min)</strong>
+        <p>Izseko shēmu no datu avotiem līdz kontroliera paziņojumam. Piemērā 20 iekāpušie un 15 validācijas veido piecu braucienu starpību. To var radīt arī reģistrācijas laika nobīde, sensoru kļūda vai nepilnīgi biļešu dati. Kontroles dienests pārbauda situāciju klātienē. Platforma ietver vēsturiskos pārskatus, piekļuves lomas, uzturēšanas dokumentāciju un darbinieku apmācību.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-8" aria-labelledby="heading-8">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">B alternatīvas gala produkts</p>
+        <h2 id="heading-8">Biļete ar izvēles sēdvietas rezervāciju</h2>
+        <div class="flow"><div><h3>Plāno braucienu</h3><p>Lietotnē vai tīmeklī izvēlas sākuma un galamērķa pieturu, reisu un vajadzības gadījumā sēdvietu.</p></div>
+    <div><h3>Iegādājas un reģistrē biļeti</h3><p>Vienota platforma atbalsta lietotni, bezkontakta karti un drukātu QR biļeti. Iekāpjot apstiprina braucienu.</p></div>
+    <div><h3>Seko vietu pieejamībai</h3><p>Numurēto vietu sensoru dati kopā ar GPS papildina rezervāciju informāciju un pārvadātāja pārskatus.</p></div></div>
+    <p class="callout space"><strong>Lietošanas nosacījumi.</strong> Rezervācija attiecas uz konkrētu posmu. Saglabā prioritārās vietas, iespēju braukt bez rezervācijas un iegādāties biļeti bez viedtālruņa.</p>
+        <footer aria-label="Slaida numurs">08 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Markuss Jānis Brūmelis-Riekstiņš (1:20 min)</strong>
+        <p>Piemērs: to pašu sēdvietu viens pasažieris rezervē līdz piektajai pieturai, nākamais to izmanto tālāk. Paskaidro, kas notiek, ja rezervētā vieta ir aizņemta vai mainās transportlīdzeklis. Apraksti ieguvumu pasažierim un atšķirību starp rezervāciju, sensora fiksēto aizņemtību un derīgu biļeti. Sēdvietu sensori neuzskaita stāvošos pasažierus. Nodod vārdu Tomam salīdzinājumam.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-9" aria-labelledby="heading-9">
+      <div class="frame"><section class="canvas compare">
+        <p class="kicker">Padziļinātais salīdzinājums</p>
+        <h2 id="heading-9">Izmaksas, atdeve un riski</h2>
+        <table aria-label="Detalizētais A un B alternatīvu salīdzinājums">
+    <thead><tr><th scope="col">Kritērijs</th><th scope="col">Datu integrācija (A)</th><th scope="col">Jauna sistēma (B)</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Projekta ilgums</th><td class="best">14,5 mēn.</td><td>20,8 mēn.</td></tr>
+    <tr><th scope="row">Projekta izmaksas ar PVN</th><td class="best">534 383,09 €</td><td>1 339 421,87 €</td></tr>
+    <tr><th scope="row">Atmaksāšanās periods (PP)</th><td>1,65 gadi (20 mēn.)</td><td class="best">0,58 gadi (7 mēn.)</td></tr>
+    <tr><th scope="row">Investīciju rentabilitāte (ROI)</th><td>386%</td><td class="best">658%</td></tr>
+    <tr><th scope="row">Tagadnes vērtība (PV), r = 5%</th><td>5 896 766,12 €</td><td class="best">9 313 533,15 €</td></tr>
+    <tr><th scope="row">Tīrā tagadnes vērtība (NPV), r = 5%</th><td>5 362 383,03 €</td><td class="best">7 974 111,28 €</td></tr>
+    <tr><th scope="row">Iekšējā peļņas norma (IRR)</th><td>925%</td><td class="best">938%</td></tr>
+    <tr><th scope="row">Rentabilitātes indekss (PI), r = 5%</th><td class="best">11,03</td><td>6,95</td></tr>
+    <tr><th scope="row">Kopējais risku vērtējums</th><td class="best">Zems</td><td>Vidējs</td></tr>
+    <tr><th scope="row">Saikne ar reģistrācijas mērķi</th><td class="best">Tieša datu salīdzināšana</td><td>Stimuls rezervēt un reģistrēt</td></tr>
+    </tbody></table>
+        <footer aria-label="Slaida numurs">09 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Toms Vildžūns (1:40 min)</strong>
+        <p>Sāc ar A īsāko termiņu, mazāku budžetu un zemāku kopējo riska vērtējumu. B prognozēta lielāka absolūtā atdeve un īsāks atmaksāšanās periods, savukārt A ir labāka diskontētās naudas plūsmas attiecība pret ieguldījumu. Prognozes aptver trīs pilnus gadus un nepilnu 2028. gadu. Augstie IRR un ROI ir atkarīgi no prognozētajiem papildu biļešu ieņēmumiem un ekspluatācijas izdevumiem. A atmaksāšanās rādītājs ir pārņemts no 7.1. tabulas. Aprakstā 48. lpp. norādīti 1 337 383,09 €, bet A apstiprināšanai piedāvātais budžets ir 534 383,09 €. Pirms lēmuma par ieguldījumu šis rādītājs jāsaskaņo ar aprēķina tabulu.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-10" aria-labelledby="heading-10">
+      <div class="frame"><section class="canvas dark">
+        <p class="kicker">Izvēles pamatojums</p>
+        <h2 id="heading-10">Priekšlikums ir īstenot A alternatīvu</h2>
+        <p class="lead">Skaitītāju un e-talona datu integrācija tieši palīdz noteikt reisus ar nepilnīgas reģistrācijas risku un mērķēt pārbaudes.</p>
+    <div class="decision-metrics space">
+      <div><strong>6,3 mēn.</strong><p>īsāks īstenošanas laiks</p></div>
+      <div><strong>805 038,78 €</strong><p>mazāks sākotnējais budžets</p></div>
+      <div><strong>11,03</strong><p>rentabilitātes indekss (B — 6,95)</p></div>
+    </div>
+    <p class="lead space">A saglabā esošo biļešu sistēmu un pasažieru reģistrācijas kārtību.</p>
+    <p class="space">B prognozētā tīrā tagadnes vērtība ir augstāka. A izvēli nosaka tā tiešā saikne ar mērķi, mazākas investīcijas, īsāks termiņš un zemāks kopējais risks.</p>
+        <footer aria-label="Slaida numurs">10 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Toms Vildžūns (1:05 min)</strong>
+        <p>Pamato projektu ar lēmuma kritērijiem. Lai gan B piedāvā plašāku modernizāciju un lielāku prognozēto neto tagadnes vērtību, A izmanto jau pieejamos datu avotus un prasa mazākas izmaiņas pasažieriem un uzņēmuma darbības procesos. Izsaki starpību naudā un laikā. Paskaidro, kā agrāka ieviešana dod vairāk laika ietekmes novērtēšanai līdz 2029. gada mērķa termiņam.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-11" aria-labelledby="heading-11">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">A alternatīvas īstenošanas plāns</p>
+        <h2 id="heading-11">No priekšizpētes līdz ieviešanai</h2>
+        <div class="two"><p class="lead"><strong>Plānotais periods</strong><br>01.12.2026.–31.01.2028.</p><p class="lead"><strong>Budžets</strong><br>534 383,09 € ar PVN</p></div>
+    <div class="timeline" aria-label="Plānotās projekta fāzes">
+      <div><h3>Plānošana un priekšizpēte</h3><p class="small muted">12.2026.–02.2027.</p><p>Inventarizē aprīkojumu un fiksē sākotnējo līmeni.</p></div>
+      <div><h3>Koncepcija</h3><p class="small muted">02.–04.2027.</p><p>Nosaka saskarnes, validācijas kārtību un riska sliekšņus.</p></div>
+      <div><h3>Izstrāde un testi</h3><p class="small muted">04.–11.2027.</p><p>Integrē datus, izstrādā platformu un kalibrē skaitītājus.</p></div>
+      <div><h3>Pilots un nodošana</h3><p class="small muted">11.2027.–01.2028.</p><p>Izmēģina izvēlētos maršrutos, apmāca darbiniekus un ievieš pakāpeniski.</p></div>
+    </div>
+    <p class="callout space"><strong>Būtiskākās pārbaudes pilotā.</strong> Sistēmu savietojamība, visu biļešu veidu datu pilnīgums un sensoru salīdzinājums ar manuālu uzskaiti. Riska signālus pārbauda pret kontroles rezultātiem.</p>
+        <footer aria-label="Slaida numurs">11 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Toms Vildžūns (1:10 min)</strong>
+        <p>Minētos datumus nosauc kā darba plānu. Uzsver, ka datu savietojamību pārbauda pirms pilna apjoma izstrādes. Pilotā jāapvieno manuālā uzskaite, automātiskā uzskaite un faktiskie kontroles rezultāti, lai precizētu sliekšņus. Sakaru pārtraukumu gadījumā dati ir īslaicīgi jāglabā un jānosūta atkārtoti. Atbildīgie darbinieki jāapmāca praktiskā darbā ar paziņojumiem.</p>
+      </aside>
+    </article>
+    <article class="slide" id="slide-12" aria-labelledby="heading-12">
+      <div class="frame"><section class="canvas ">
+        <p class="kicker">Secinājumi</p>
+        <h2 id="heading-12">Precīzāka uzskaite mērķētai kontrolei</h2>
+        <ul class="results">
+      <li><strong>Prioritāte</strong><span>Nepilnīga braucienu reģistrācija ieguva 15 no 15 ballēm.</span></li>
+      <li><strong>Izvēlētais risinājums</strong><span>Esošo skaitītāju, biļešu reģistrācijas un GPS datu sasaiste vienā monitoringa sistēmā.</span></li>
+      <li><strong>Priekšnoteikums</strong><span>Pirms plašākas ieviešanas pilotā jāpārbauda datu kvalitāte un riska signālu lietderība.</span></li>
+      <li><strong>Rezultāta kritērijs</strong><span>Vismaz par 10% mazāks nereģistrēto braucienu īpatsvars līdz 01.09.2029. pret sākotnējo līmeni.</span></li>
+    </ul>
+        <footer aria-label="Slaida numurs">12 / 12</footer>
+      </section></div>
+      <aside class="notes" aria-label="Runātāja piezīmes" hidden>
+        <strong>Toms Vildžūns (0:45 min)</strong>
+        <p>Noslēdz ar ierosinājumu sākt priekšizpēti un sagatavot izmēģinājumu izvēlētos maršrutos. Vērtēšanas brīdī salīdzina rezultātu ar sākotnējo līmeni, ņemot vērā reisu un laika periodu salīdzināmību. Pateicies auditorijai un aicini uzdot jautājumus.</p>
+      </aside>
+    </article>
+  </main>
+  <nav class="controls" aria-label="Prezentācijas vadība">
+    <a class="back" href="index.html">Sākumlapa</a>
+    <button id="previous" type="button" aria-label="Iepriekšējais slaids" title="Iepriekšējais slaids">←</button>
+    <select id="jump" aria-label="Pāriet uz slaidu"></select>
+    <button id="next" type="button" aria-label="Nākamais slaids" title="Nākamais slaids">→</button>
+    <button id="present" type="button" aria-pressed="false">Prezentēt</button>
+    <button id="notes" type="button" aria-pressed="false">Piezīmes</button>
+    <button id="fullscreen" type="button">Pilnekrāns</button>
+    <button id="print" type="button">Saglabāt PDF</button>
+    <button id="help" type="button" aria-label="Taustiņu palīdzība" aria-controls="help-box" aria-expanded="false">?</button>
+  </nav>
+  <div class="help" id="help-box" hidden>
+    <strong>Taustiņu vadība</strong>
+    <p>← / →, Page Up / Page Down — pārslēgt slaidu<br>
+      Home / End — pirmais / pēdējais slaids<br>
+      P — prezentācija vai pārskats<br>N — runātāja piezīmes<br>
+      F — pilnekrāns<br>Esc — aizvērt palīdzību vai atgriezties pārskatā</p>
+  </div>
+  <p class="message" role="status" hidden></p>
+  <div class="progress" aria-hidden="true"></div>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const control = (id) => document.getElementById(id);
+    const jump = control("jump");
+    const helpBox = control("help-box");
+    const message = document.querySelector(".message");
+    let active = slides.findIndex((slide) => "#" + slide.id === location.hash);
+    if (active < 0) active = 0;
+    let presenting = false;
+    let notesVisible = false;
+    let messageTimer;
+    let scrollFrame;
+
+    for (const [index, slide] of slides.entries()) {
+      jump.add(new Option(`${index + 1} / ${slides.length}`, String(index)));
+      jump.options[index].title = slide.querySelector("h1, h2").textContent.trim();
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        if (target.matches(".controls")) {
+          document.body.style.setProperty("--bar", `${contentRect.height + 14}px`);
+        } else if (contentRect.width > 0) {
+          target.style.setProperty("--scale", contentRect.width / 1440);
+        }
+      }
+    });
+    document.querySelectorAll(".frame, .controls").forEach((item) => observer.observe(item));
+
+    function render() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle("active", index === active);
+        slide.querySelector(".notes").hidden = !notesVisible;
+      });
+      jump.value = String(active);
+      control("previous").disabled = active === 0;
+      control("next").disabled = active === slides.length - 1;
+      control("present").textContent = presenting ? "Pārskats" : "Prezentēt";
+      control("present").setAttribute("aria-pressed", String(presenting));
+      control("notes").setAttribute("aria-pressed", String(notesVisible));
+      document.body.classList.toggle("presenting", presenting);
+      document.body.classList.toggle("notes-visible", notesVisible);
+      document.querySelector(".progress").style.width = `${(active + 1) / slides.length * 100}%`;
+    }
+
+    function go(index) {
+      active = Math.max(0, Math.min(slides.length - 1, index));
+      history.replaceState(history.state, "", "#" + slides[active].id);
+      render();
+      if (!presenting) slides[active].scrollIntoView({ block: "start" });
+    }
+
+    function setPresenting(value) {
+      presenting = value;
+      render();
+      if (!presenting) slides[active].scrollIntoView({ block: "start" });
+    }
+
+    function toggleNotes() {
+      notesVisible = !notesVisible;
+      render();
+      if (!presenting) slides[active].scrollIntoView({ block: "start" });
+    }
+
+    function showHelp(value) {
+      helpBox.hidden = !value;
+      control("help").setAttribute("aria-expanded", String(value));
+    }
+
+    async function fullscreen() {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      setPresenting(true);
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch {
+        message.textContent = "Pilnekrāna režīmu vari ieslēgt arī pārlūkā ar F11.";
+        message.hidden = false;
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(() => { message.hidden = true; }, 4000);
+      }
+    }
+
+    control("previous").addEventListener("click", () => go(active - 1));
+    control("next").addEventListener("click", () => go(active + 1));
+    jump.addEventListener("change", () => go(Number(jump.value)));
+    control("present").addEventListener("click", () => setPresenting(!presenting));
+    control("notes").addEventListener("click", toggleNotes);
+    control("fullscreen").addEventListener("click", fullscreen);
+    control("print").addEventListener("click", () => window.print());
+    control("help").addEventListener("click", () => showHelp(helpBox.hidden));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.target instanceof HTMLSelectElement) return;
+      if (event.key === " " && event.target.closest("button, a")) return;
+      const actions = {
+        arrowright: () => go(active + 1), pagedown: () => go(active + 1), " ": () => go(active + 1),
+        arrowleft: () => go(active - 1), pageup: () => go(active - 1),
+        home: () => go(0), end: () => go(slides.length - 1),
+        p: () => setPresenting(!presenting), n: toggleNotes, f: fullscreen,
+        escape: () => helpBox.hidden ? setPresenting(false) : showHelp(false)
+      };
+      const action = actions[event.key.toLowerCase()];
+      if (typeof action === "function" && Object.hasOwn(actions, event.key.toLowerCase())) {
+        event.preventDefault();
+        action();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (presenting || scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (presenting) return;
+        const focusY = innerHeight * .42;
+        const distance = (slide) => {
+          const box = slide.querySelector(".frame").getBoundingClientRect();
+          return Math.abs(box.top + box.height / 2 - focusY);
+        };
+        const nearest = slides.reduce((best, slide, index) => distance(slide) < distance(slides[best]) ? index : best, active);
+        if (nearest !== active) {
+          active = nearest;
+          render();
+        }
+      });
+    }, { passive: true });
+
+    render();
+    if (location.hash === "#" + slides[active].id) slides[active].scrollIntoView({ block: "start" });
+  </script>
+</body>
+</html>
