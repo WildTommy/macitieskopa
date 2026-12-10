@@ -1,0 +1,765 @@
+<!doctype html>
+<!--
+  KLIENTU UN PĀRDEVĒJU KONTAKTI — VIENA FAILA PREZENTĀCIJA
+  Autori: Arta Lazdāne un Toms Vildžūns. Avots: iesniegtais referāts (2026).
+
+  LABOŠANA AR ROKU
+  • Katram slaidam ir atsevišķs <article> un komentārs “SLAIDS”.
+  • Tekstu mainiet attiecīgajā <section class="canvas">.
+  • Piezīmes mainiet <aside class="notes">; plānoto laiku — data-duration (sekundes).
+  • Krāsas un izmēri ir CSS sākumā. Vadība ir faila beigās.
+  • Pievienojot slaidu, dodiet unikālu id="slide-N" un data-title.
+  • Saglabājiet UTF-8. Nav nepieciešams instalēt vai kompilēt bibliotēkas.
+  • Lokāla file:// kopija strādā patstāvīgi. Vietnē saglabāta esošā piekļuves plūsma.
+  • PDF: poga “PDF” atver drukāšanu. Izvēlieties “Saglabāt kā PDF”,
+    bez lapu galvenēm/kājenēm. Drukas CSS nodrošina katram slaidam savu 16:9 lapu.
+-->
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193f40">
+  <meta name="description" content="Klientu un pārdevēju kontaktu veidošanas prasības un novērtējums. Arta Lazdāne un Toms Vildžūns. HTML prezentācija ar runātāja piezīmēm un PDF eksportu.">
+  <title>Klientu un pārdevēju kontaktu veidošana</title>
+  <style>html:not([data-study-access]){visibility:hidden!important}</style>
+  <noscript><meta http-equiv="refresh" content="0;url=index.html?login=required"></noscript>
+  <script>
+      (() => {
+        const AUTH = "macibas.auth.v1";
+        const ENTRY = "macibas.entry.v1";
+
+        function checkAccess() {
+          // A downloaded, self-contained file also works without the website.
+          // HTTP(S) uses the site's existing name/session/one-time-entry flow.
+          if (location.protocol === "file:") {
+            document.documentElement.setAttribute("data-study-access", "");
+            return;
+          }
+          let allowed = false;
+          try {
+            const auth = JSON.parse(sessionStorage.getItem(AUTH) || "null");
+            const validUser =
+              auth &&
+              typeof auth.id === "string" &&
+              auth.id.length === 32 &&
+              ["Toms", "Arta", "Gabriēla"].includes(auth.name);
+            const url = new URL(location.href);
+            const entryToken = url.searchParams.get("entry");
+
+            if (validUser && entryToken) {
+              const entry = JSON.parse(sessionStorage.getItem(ENTRY) || "null");
+              allowed = !!(
+                entry &&
+                entry.token === entryToken &&
+                entry.session === auth.id &&
+                entry.path === location.pathname &&
+                Number.isFinite(entry.expires) &&
+                entry.expires > Date.now()
+              );
+
+              if (allowed) {
+                // Vienreizējo ieejas atļauju patērē; pārlādei saglabā vēstures ierakstu.
+                sessionStorage.removeItem(ENTRY);
+                url.searchParams.delete("entry");
+                history.replaceState(
+                  {
+                    ...history.state,
+                    macibasAccess: {
+                      session: auth.id,
+                      path: location.pathname,
+                    },
+                  },
+                  "",
+                  url.href,
+                );
+              }
+            } else if (validUser) {
+              const grant = history.state && history.state.macibasAccess;
+              allowed = !!(
+                grant &&
+                grant.session === auth.id &&
+                grant.path === location.pathname
+              );
+            }
+          } catch {
+            allowed = false;
+          }
+
+          document.documentElement.toggleAttribute(
+            "data-study-access",
+            allowed,
+          );
+          if (!allowed) {
+            try {
+              sessionStorage.removeItem(AUTH);
+              sessionStorage.removeItem(ENTRY);
+            } catch {}
+            location.replace("index.html?login=required");
+          }
+        }
+
+        window.addEventListener("pagehide", () => {
+          document.documentElement.removeAttribute("data-study-access");
+        });
+        window.addEventListener("pageshow", checkAccess);
+        checkAccess();
+      })();
+    </script>
+  <style>
+
+/* ================================================================
+   1. VIZUĀLĀ SISTĒMA. Mainiet krāsas un fontus šajā blokā.
+   Prezentācijai nav ārēju attēlu, fontu vai bibliotēku atkarību.
+   ================================================================ */
+:root{--paper:#f5f0e7;--ink:#193f40;--muted:#526967;--rust:#aa5139;--sage:#d9e3d8;--line:#c7cfc4;--chrome:#172c2e;--canvas-width:1440;--canvas-height:810;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#233335;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif}button,a,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:3px solid #d88d68;outline-offset:4px}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
+.page-header{max-width:1440px;margin:auto;padding:28px 36px;color:#e3e7dd;display:flex;justify-content:space-between;align-items:center;gap:20px}.page-header a{font-size:14px}.page-header p{margin:0;font-size:14px;opacity:.8}.deck{max-width:1440px;margin:0 auto;padding:0 36px 130px}.slide{margin:0 0 42px;scroll-margin-top:24px}.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--paper);box-shadow:0 18px 50px #0003}.canvas{position:absolute;inset:0 auto auto 0;width:1440px;height:810px;padding:58px 68px 80px;background:var(--paper);color:var(--ink);transform:scale(var(--scale,1));transform-origin:top left;overflow:hidden}.canvas.dark{background:var(--ink);color:var(--paper);--muted:#c0d0c8;--line:#56706b}.canvas.sage{background:var(--sage);--line:#acbeb0}
+h1,h2,h3,p,blockquote,dl,ol{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-2.3px}h1{font-size:82px;line-height:1.04}h2{font-size:62px;line-height:1.08;max-width:1270px}h1 em,h2 em{font-weight:400;color:var(--rust)}.dark h2 em{color:#e4b493}.eyebrow{font-size:15px;letter-spacing:2.5px;font-weight:650;margin-bottom:22px;line-height:1.3}h3{font-size:29px;font-weight:600;line-height:1.15;letter-spacing:-.7px}p{font-size:26px;line-height:1.42}.footer{position:absolute;bottom:25px;left:68px;right:68px;border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;gap:22px;font-size:13px;line-height:1.35;color:var(--muted)}.footer .source{max-width:1180px}.footer .number{font-variant-numeric:tabular-nums;white-space:nowrap}.split{display:grid;grid-template-columns:1fr 1fr;gap:64px}.bottom-line{position:absolute;bottom:105px;left:68px;right:68px;font-size:25px;line-height:1.35;border-top:1px solid var(--line);padding-top:20px;font-weight:500}.notes{display:none}.notes h3{font-size:16px;letter-spacing:0;font-family:'Segoe UI',Arial,sans-serif}.notes p{font-size:16px;line-height:1.65;margin-top:18px}.notes .note-time{font-size:13px;color:#b8cdbf;margin-top:8px;display:block}
+/* 2. SLAIDU KOMPOZĪCIJAS */
+.cover-top{display:flex;justify-content:space-between;font-size:14px;letter-spacing:1.5px;border-bottom:1px solid var(--line);padding-bottom:22px}.cover-title{position:absolute;top:185px;left:68px;width:980px}.cover-title .eyebrow{margin-bottom:26px}.cover-title h1{max-width:1000px}.cover-subtitle{margin-top:24px;font-size:29px}.cover-conversation{position:absolute;right:68px;top:210px;width:260px;padding-left:28px;border-left:1px solid var(--line)}.cover-conversation p{font-family:Georgia,serif;font-style:italic;font-size:31px;line-height:1.18;margin-bottom:45px}.cover-conversation span{display:block;font:600 13px 'Segoe UI',Arial,sans-serif;letter-spacing:1.6px;margin-bottom:13px;color:var(--rust)}.cover-authors{position:absolute;left:68px;bottom:126px;font-size:23px;font-weight:600}.cover-authors>span{font-weight:400;margin:0 7px}.cover-authors small{display:block;font-size:15px;font-weight:400;margin-top:13px;color:var(--muted)}.cover .footer{border:0}
+.definitions{margin-top:58px;gap:80px}.definitions>div{border-top:1px solid var(--line);padding-top:22px}.ordinal{font-size:17px;color:#d4a383;display:block;margin-bottom:18px}.definitions h3{font-size:34px;margin-bottom:20px}.definitions p{font-size:28px;max-width:510px}
+.interests{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:50px;margin-top:62px}.person-label{font-size:15px;letter-spacing:2px;color:var(--rust);font-weight:650;display:block;margin-bottom:20px}.interests h3{font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.12;margin-bottom:25px}.interests p{font-size:24px;line-height:1.6}.shared{border-left:1px solid var(--line);border-right:1px solid var(--line);padding:10px 38px;text-align:center}.shared>span{font-size:13px;letter-spacing:1.7px;display:block;margin-bottom:26px}.shared>strong{font-family:Georgia,serif;font-weight:400;font-size:39px;line-height:1.12;display:block;margin-bottom:26px}.shared p{font-size:22px;line-height:1.4}
+.channel-table{width:100%;border-collapse:collapse;margin-top:40px;font-size:23px;line-height:1.3}.channel-table th,.channel-table td{padding:18px 22px 18px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.channel-table thead th{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding-top:0}.channel-table tbody th{width:230px;font-weight:600}.channel-table tbody td:nth-child(2){width:520px}.channel-example{margin-top:28px;display:flex;align-items:baseline;gap:30px}.channel-example span{font-size:13px;letter-spacing:1.2px;font-weight:650;color:var(--rust)}.channel-example p{font-size:22px}.channel-example b{font-weight:400;margin:0 13px;color:var(--rust)}
+.process-columns{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:46px;margin-top:44px}.process-columns>div{border-top:2px solid var(--ink);padding-top:20px}.process-columns h3{font-size:25px;margin-bottom:26px}.process-columns ol{padding:0;list-style:none}.process-columns li{display:flex;gap:15px;font-size:22px;line-height:1.2;margin-bottom:21px}.process-columns li>span{font-size:14px;font-weight:650;color:var(--rust);padding-top:5px}.process-columns li small{display:block;font-size:17px;line-height:1.3;color:var(--muted);margin-top:7px}.process-note{font-size:23px;margin-top:45px;border-left:3px solid var(--rust);padding-left:22px}
+.competence-list{margin-top:45px}.competence-list>div{display:grid;grid-template-columns:60px 430px 1fr;gap:25px;align-items:baseline;border-top:1px solid var(--line);padding:25px 0}.competence-list>div>span{font-size:17px;color:var(--rust);font-weight:650}.competence-list h3{font-size:28px}.competence-list p{font-size:24px}
+.case-comparison{margin-top:42px}.case-comparison>div{border-top:2px solid var(--ink);padding-top:20px}.case-label{font-size:14px;letter-spacing:1.6px;font-weight:650;color:var(--rust);display:block;margin-bottom:20px}.case-comparison h3{font-size:32px;margin-bottom:17px}.case-comparison p{font-size:25px;max-width:550px}.case-comparison blockquote{margin-top:25px;font-family:Georgia,serif;font-style:italic;font-size:29px;line-height:1.3;max-width:550px}
+.matrix-axis-top,.matrix-axis-bottom{text-align:center;font-size:12px;letter-spacing:1.8px;font-weight:650}.matrix-axis-top{margin:25px 0 12px}.matrix-axis-bottom{margin-top:12px}.behavior-matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}.behavior-matrix>div{padding:22px 28px;background:#eee7dc;min-height:180px}.behavior-matrix>div:nth-child(even){background:#e2eadf}.behavior-matrix span{font-size:12px;letter-spacing:1.2px;color:var(--muted);display:block;margin-bottom:11px;font-weight:650}.behavior-matrix h3{font-size:28px;margin-bottom:10px}.behavior-matrix p{font-size:23px;line-height:1.35}.matrix-caption{font-size:19px;margin-top:19px;max-width:1190px;color:var(--muted)}
+.balance-diagram{display:grid;grid-template-columns:1fr 1.1fr 1fr;margin-top:58px;border-top:1px solid #aebfb0;border-bottom:1px solid #aebfb0}.balance-diagram>div{padding:27px 24px 30px}.balance-diagram span{font-size:13px;letter-spacing:1.5px;display:block;margin-bottom:20px}.balance-diagram h3{font-size:30px;line-height:1.25;font-weight:500}.balance-center{background:var(--ink);color:var(--paper)}.variations{margin-top:37px}.variations p{font-size:24px}.variations strong{display:block;margin-bottom:8px;font-size:26px}
+.experience-story{display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px;margin-top:52px}.experience-story>div{border-top:2px solid var(--rust);padding-top:20px}.experience-story span{font-size:13px;font-weight:650;letter-spacing:1.6px}.experience-story p{font-size:27px;margin-top:19px}.experience-conclusion{margin-top:45px;padding-top:25px;border-top:1px solid var(--line)}.experience-conclusion strong{font-family:Georgia,serif;font-weight:400;font-size:34px;line-height:1.25;display:block;max-width:1170px}.experience-conclusion p{font-size:19px;margin-top:21px;color:var(--muted);max-width:1060px}
+.roles-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;margin-top:35px}.role-list>div{display:grid;grid-template-columns:245px 1fr;gap:17px;border-top:1px solid var(--line);padding:15px 0;font-size:21px;line-height:1.3}.role-list dt{font-weight:650}.role-list dd{margin:0}.roles-example{border-left:1px solid var(--line);padding:8px 0 0 36px}.roles-example>span{font-size:13px;letter-spacing:1.5px;color:var(--rust);font-weight:650}.roles-example h3{font-family:Georgia,serif;font-weight:400;font-size:31px;line-height:1.2;margin:20px 0 25px}.roles-example p{font-size:23px;margin-bottom:20px}.roles-example b{font-weight:650}.roles-example small{display:block;font-size:17px;color:var(--muted);margin-top:25px}
+.continuity{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;margin-top:50px}.continuity>div{border-top:2px solid var(--ink);padding-top:20px}.continuity span{font-size:16px;color:var(--rust);font-weight:650;display:block;margin-bottom:24px}.continuity h3{font-size:28px;min-height:64px}.continuity p{font-size:23px;margin-top:17px}.agreement{margin-top:45px;border-top:1px solid var(--line);padding-top:27px;font-family:Georgia,serif;font-style:italic;font-size:34px;line-height:1.25}.agreement small{display:block;font:17px 'Segoe UI',Arial,sans-serif;margin-top:17px;color:var(--muted)}
+.evaluation-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:55px;margin-top:50px}.evaluation-columns>div{border-top:1px solid var(--line);padding-top:22px}.evaluation-columns span{font-size:16px;display:block;color:#dbb195;margin-bottom:24px}.evaluation-columns h3{font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;margin-bottom:25px}.evaluation-columns p{font-size:25px}.evaluation-columns small{display:block;font-size:20px;color:var(--muted);margin-top:25px;line-height:1.4}
+.survey-layout{display:grid;grid-template-columns:1fr 1.12fr;gap:75px;margin-top:37px}.survey-questions>span{font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:650}.survey-questions blockquote{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin-top:17px}.survey-questions .specific{color:var(--rust);margin-top:28px}.question-detail{font-size:20px;margin-top:13px;max-width:470px;color:var(--muted)}.survey-risks>div{border-top:1px solid var(--line);padding:16px 0}.survey-risks h3{font-size:27px;margin-bottom:10px}.survey-risks p{font-size:23px}.survey-caption{font-size:21px;margin-top:26px;color:var(--muted)}
+.loyalty-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:45px;margin-top:52px}.loyalty-flow>div{border-top:2px solid var(--ink);padding-top:20px}.loyalty-flow span{font-size:13px;letter-spacing:1.5px;color:var(--rust);font-weight:650}.loyalty-flow h3{font-family:Georgia,serif;font-weight:400;font-size:39px;line-height:1.12;margin-top:20px}.loyalty-factors{margin-top:45px}.loyalty-factors p{font-size:24px}.loyalty-factors strong{display:block;font-size:25px;margin-bottom:14px}
+.product-cases{margin-top:47px}.product-cases>div{border-top:2px solid var(--ink);padding-top:20px}.product-cases span{font-size:12px;letter-spacing:1.5px;color:var(--muted)}.product-cases h3{font-family:Georgia,serif;font-weight:400;font-size:45px;margin:20px 0}.product-cases p{font-size:26px;max-width:530px}.product-cases strong{display:block;font-size:15px;letter-spacing:1px;text-transform:uppercase;margin:27px 0 12px;color:var(--rust)}
+.model-diagram{display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px;margin-top:37px}.model-diagram>div{padding:23px 27px;background:#eff3ea;border-top:3px solid var(--ink)}.model-diagram>div:nth-child(2){background:var(--ink);color:var(--paper)}.model-diagram span{font-size:12px;letter-spacing:1.7px}.model-diagram h3{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:20px 0}.model-diagram p{font-size:23px;line-height:1.65}.model-feedback{display:flex;align-items:baseline;gap:30px;margin-top:28px;padding-top:23px;border-top:1px solid #aebfb0}.model-feedback span{font-size:13px;letter-spacing:1.2px;font-weight:650;color:var(--rust)}.model-feedback p{font-size:24px}
+.conclusions{margin-top:37px}.conclusions>div{display:flex;gap:24px;border-top:1px solid var(--line);padding:17px 0;align-items:baseline}.conclusions span{font-size:17px;color:var(--rust);font-weight:650}.conclusions p{font-size:27px;line-height:1.3}.closing-thought{font-family:Georgia,serif;font-size:30px;line-height:1.25;margin-top:26px;max-width:1180px}
+.source-slide h2{font-size:55px}.source-slide .eyebrow{margin-bottom:16px}.references{display:grid;grid-template-columns:1fr 1fr;gap:20px 55px;margin-top:32px;padding-left:25px;font-size:17px;line-height:1.38}.references li{padding-left:4px;break-inside:avoid}.references b{font-weight:650}.references a{display:block;font-size:15px;margin-top:7px;color:var(--rust);overflow-wrap:anywhere}.source-slide .footer{font-size:13px}.thanks h2{font-size:122px;line-height:1.04;position:absolute;top:230px;left:68px}.thanks-authors{position:absolute;left:74px;bottom:136px;font-size:25px}.thanks-question{position:absolute;right:68px;bottom:141px;font-size:19px;color:var(--muted)}
+/* 3. VADĪBA UN REŽĪMI */
+.toolbar{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;background:#10292bf2;color:#edf0e7;border:1px solid #5b7873;border-radius:12px;padding:7px 10px;box-shadow:0 8px 28px #0004;max-width:calc(100vw - 24px)}.toolbar button{min-height:38px;padding:8px 11px;border:0;border-radius:5px;background:transparent;color:inherit;font-size:13px;white-space:nowrap}.toolbar button:hover,.toolbar button[aria-pressed=true]{background:#365653}.toolbar button.primary{background:#d9e3d8;color:#193f40;font-weight:650}.toolbar .sep{height:22px;width:1px;background:#536e69;margin:0 4px}.counter{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:55px;text-align:center}.timer{font-size:13px;font-variant-numeric:tabular-nums;min-width:47px;text-align:center;color:#e6bc9e}.progress{position:fixed;bottom:0;left:0;z-index:41;height:3px;background:#d9a080;width:0;transition:width .15s}.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:14px 22px;border-radius:7px;z-index:70;font-size:14px;max-width:90vw;box-shadow:0 5px 25px #0003}
+body.presenting{height:100vh;overflow:hidden}.presenting .page-header{display:none}.presenting .deck{max-width:none;width:100%;height:100dvh;padding:14px 20px 88px;display:flex;align-items:center;justify-content:center}.presenting .slide{display:none;margin:0;width:min(calc(100vw - 40px),calc((100dvh - 105px)*16/9))}.presenting .slide.active{display:block}.presenting.notes-on .deck{width:calc(100% - 360px);margin:0}.presenting.notes-on .slide{width:min(calc(100vw - 400px),calc((100dvh - 105px)*16/9))}.notes-on:not(.presenting) .notes{display:block;margin-top:0;padding:26px 34px;background:#173334;color:#edf0e7}.presenting.notes-on .slide.active .notes{display:block;position:fixed;right:0;top:0;bottom:84px;width:350px;overflow:auto;background:#10292b;color:#edf0e7;padding:32px 27px;z-index:10}.presenting.notes-on .notes h3{font-size:19px}.presenting.notes-on .notes p{font-size:16px;line-height:1.7}.blank-screen{position:fixed;inset:0;background:#0b1718;z-index:200;display:grid;place-items:center;color:#a8b8b2;font-size:14px;cursor:pointer}
+dialog{border:1px solid #b2c1b6;border-radius:12px;background:var(--paper);color:var(--ink);padding:28px;width:min(760px,calc(100vw - 32px));max-height:85dvh;box-shadow:0 20px 80px #0006}dialog::backdrop{background:#061819c9}dialog h2{font-family:'Segoe UI',Arial,sans-serif;font-size:27px;font-weight:600;letter-spacing:-.5px;margin-bottom:18px}dialog p,dialog li{font-size:16px;line-height:1.6}dialog .dialog-top{display:flex;align-items:start;justify-content:space-between;gap:20px}dialog .close{background:var(--ink);color:var(--paper);border:0;border-radius:5px;padding:8px 13px;font-size:15px}.outline-list{display:grid;gap:5px;list-style:none;padding:0;max-height:60dvh;overflow:auto}.outline-list button{display:grid;grid-template-columns:35px 1fr 45px;gap:10px;width:100%;background:transparent;text-align:left;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 4px;font-size:15px;line-height:1.3}.outline-list button:hover,.outline-list button[aria-current=true]{background:#dfe7dc}.outline-list small{color:var(--muted);font-size:12px;text-align:right}.help-grid{display:grid;grid-template-columns:130px 1fr;gap:9px 16px;font-size:15px;line-height:1.5}.help-grid dt{font-weight:650}.help-grid dd{margin:0}.help-bottom{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}kbd{font:13px 'Segoe UI',sans-serif;border:1px solid #b5c3b9;border-radius:3px;padding:2px 6px}
+@media(max-width:1050px){.toolbar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px);gap:2px}.toolbar button{font-size:12px;padding:6px 9px;min-height:34px}.presenting .deck{padding-bottom:100px}.presenting .slide{width:min(calc(100vw - 24px),calc((100dvh - 120px)*16/9))}.presenting.notes-on .deck{width:100%;align-items:start;padding-top:15px}.presenting.notes-on .slide{width:min(calc(100vw - 24px),calc((100dvh - 330px)*16/9))}.presenting.notes-on .slide.active .notes{width:100%;top:auto;bottom:95px;height:210px;padding:18px 25px}.presenting.notes-on .notes p{font-size:14px;margin-top:9px}.presenting.notes-on .notes h3{font-size:16px}.page-header{padding:22px}.deck{padding:0 15px 130px}.page-header p{display:none}}
+@media(max-width:600px){.toolbar{bottom:9px;width:calc(100vw - 18px);padding:6px;gap:1px}.toolbar .sep{margin:0 2px}.toolbar button{padding:5px 7px;font-size:11px;min-height:32px}.toolbar .counter{min-width:44px;font-size:12px}.toolbar .timer{font-size:12px;min-width:40px}.presenting .deck{padding:10px 10px 120px}.presenting .slide{width:calc(100vw - 20px)}.presenting.notes-on .slide{width:calc(100vw - 20px)}.presenting.notes-on .slide.active .notes{bottom:110px;height:240px}.page-header a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 4. PDF: katrs slaids ir atsevišķa 16:9 lapa, bez rīkiem un piezīmēm. */
+@page{size:15in 8.4375in;margin:0}
+@media print{html,body,body.presenting{width:1440px!important;height:auto!important;overflow:visible!important;margin:0!important;background:white!important;scroll-behavior:auto}.page-header,.toolbar,.progress,.notes,.toast,dialog,.blank-screen{display:none!important}.deck,.presenting .deck,.presenting.notes-on .deck{display:block!important;max-width:none!important;width:1440px!important;height:auto!important;margin:0!important;padding:0!important}.slide,.presenting .slide,.presenting.notes-on .slide{display:block!important;width:1440px!important;height:810px!important;margin:0!important;padding:0!important;break-after:page;page-break-after:always;break-inside:avoid}.slide:last-child{break-after:auto;page-break-after:auto}.frame{width:1440px!important;height:810px!important;aspect-ratio:auto!important;box-shadow:none!important;overflow:hidden!important}.canvas{width:1440px!important;height:810px!important;transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.canvas,.frame{animation:none!important}a{text-decoration:none}.footer{bottom:25px}}
+
+  </style>
+</head>
+<body class="presenting">
+  <header class="page-header"><a href="index.html">Mācību konspekti</a><p>Klientu un pārdevēju kontakti · Arta Lazdāne un Toms Vildžūns</p></header>
+  <main class="deck" id="deck" aria-label="Prezentācijas slaidi">
+    <!-- SLAIDS 01: Klientu un pārdevēju kontaktu veidošana -->
+    <article class="slide" id="slide-1" data-title="Klientu un pārdevēju kontaktu veidošana" data-section="Ievads" data-duration="20">
+      <div class="frame">
+        <section class="canvas  cover" aria-label="1. Klientu un pārdevēju kontaktu veidošana">
+
+  <div class="cover-top"><span>LATVIJAS UNIVERSITĀTE</span><span>PREČU REALIZĀCIJAS VADĪBA</span></div>
+  <div class="cover-title"><p class="eyebrow">SEMINĀRA NOSLĒGUMA DARBS</p>
+    <h1>Klientu un pārdevēju<br>kontaktu <em>veidošana</em></h1>
+    <p class="cover-subtitle">Prasības un novērtējums</p>
+  </div>
+  <div class="cover-conversation" aria-label="Divu pušu jautājumi">
+    <p><span>KLIENTS</span>Kas man ir<br>vajadzīgs?</p>
+    <p><span>PĀRDEVĒJS</span>Kā es varu<br>palīdzēt?</p>
+  </div>
+  <div class="cover-authors">Arta Lazdāne <span>un</span> Toms Vildžūns<small>Ekonomikas un sociālo zinātņu fakultāte · Rīga, 2026</small></div>
+          <footer class="footer"><span class="source">Iesniegtais referāts, titullapa un ievads</span><span class="number">01 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 1. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Ievads · aptuveni 0:20</span>
+        <p>Iepazīstinām ar darba tēmu. Analizējam, kā klientam un pārdevējam izveidot lietderīgu kontaktu un kā saprast, vai tas ir izdevies. Uz vāka redzamie jautājumi ir ilustratīvi: tie palīdz ieraudzīt abas sarunas puses. Prezentācija apkopo iesniegto referātu, tā literatūras analīzi un darbā iekļautos praktiskos piemērus.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 02: Ko nozīmē veiksmīgs kontakts? -->
+    <article class="slide" id="slide-2" data-title="Ko nozīmē veiksmīgs kontakts?" data-section="Ievads" data-duration="55">
+      <div class="frame">
+        <section class="canvas dark " aria-label="2. Ko nozīmē veiksmīgs kontakts?">
+
+  <p class="eyebrow">DARBA GALVENAIS JAUTĀJUMS</p>
+  <h2>Ko nozīmē<br><em>veiksmīgs kontakts?</em></h2>
+  <div class="split definitions">
+    <div><span class="ordinal">01</span><h3>Saziņas kvalitāte</h3><p>Vai klients saņēma saprotamu un viņa vajadzībām piemērotu palīdzību?</p></div>
+    <div><span class="ordinal">02</span><h3>Rezultativitāte</h3><p>Vai sasniegts konkrētās sarunas mērķis?</p></div>
+  </div>
+  <p class="bottom-line">Rezultāts var būt pirkums, precizēta vajadzība vai skaidrs nākamais solis.</p>
+          <footer class="footer"><span class="source">Referāta ievads, 1.1. un 2.4. apakšnodaļa</span><span class="number">02 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 2. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Ievads · aptuveni 0:55</span>
+        <p>Darba sākuma punkts ir kvalitātes un rezultativitātes nošķīrums. Tūlītējs pirkums nedod pilnīgu priekšstatu par klienta pieredzi. Savukārt saruna bez pirkuma var būt lietderīga, ja klients sapratis iespējas vai panākta vienošanās par piedāvājumu. Piemēram, sarežģīta būvniecības pakalpojuma pirmajā sarunā reālistisks rezultāts var būt prasību precizēšana. Vērtējumam jāatbilst konkrētās saziņas mērķim. Ar šo jautājumu saistīsim visu turpmāko izklāstu.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 03: Divu pušu intereses -->
+    <article class="slide" id="slide-3" data-title="Divu pušu intereses" data-section="1.1. Kontakta būtība" data-duration="50">
+      <div class="frame">
+        <section class="canvas  " aria-label="3. Divu pušu intereses">
+
+  <p class="eyebrow">1.1. KONTAKTA BŪTĪBA</p>
+  <h2>Divu pušu <em>intereses</em></h2>
+  <div class="interests">
+    <div><span class="person-label">KLIENTS</span><h3>Piemērots<br>risinājums</h3><p>Lietošanas mērķis<br>Izvēles nosacījumi<br>Saprotama informācija</p></div>
+    <div class="shared"><span>KOPĪGAIS PAMATS</span><strong>Vajadzību<br>noskaidrošana</strong><p>Ko klients vēlas un ko uzņēmums var nodrošināt?</p></div>
+    <div><span class="person-label">PĀRDEVĒJS</span><h3>Īstenojams<br>piedāvājums</h3><p>Produkta iespējas<br>Uzņēmuma nosacījumi<br>Pamatots darījums</p></div>
+  </div>
+  <p class="bottom-line">Loģistikā zemākā cena var nebūt izšķiroša, ja piegādei ir stingrs termiņš.</p>
+          <footer class="footer"><span class="source">Referāta 1.1. apakšnodaļa · Palmatier et al., 2006; Itani et al., 2019</span><span class="number">03 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 3. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">1.1. Kontakta būtība · aptuveni 0:50</span>
+        <p>Kontakts savieno klienta intereses ar uzņēmuma piedāvājumu. Sākotnējā interese ne vienmēr atklāj patieso vajadzību. Klients var jautāt par cenu, lai gan izšķirošs ir piegādes termiņš. Pārdevējam tas jānoskaidro, lai neargumentētu tikai ar zemāku cenu. Vienlaikus jāizvērtē, vai uzņēmums prasību var izpildīt. Darba autoru skatījumā kontakta vērtība ir tā spēja palīdzēt izvēlēties klientam piemērotu un uzņēmumam īstenojamu risinājumu. Attēlotais sadalījums ir darba domu kopsavilkums.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 04: Saziņas kanāla izvēle -->
+    <article class="slide" id="slide-4" data-title="Saziņas kanāla izvēle" data-section="1.2. Saziņas kanāli" data-duration="65">
+      <div class="frame">
+        <section class="canvas  " aria-label="4. Saziņas kanāla izvēle">
+
+  <p class="eyebrow">1.2. SAZIŅAS KANĀLI</p>
+  <h2>Kanāls atbilst <em>uzdevumam</em></h2>
+  <table class="channel-table"><thead><tr><th>Kanāls</th><th>Ko tas ļauj</th><th>Kas jāņem vērā</th></tr></thead><tbody>
+    <tr><th>Klātiene</th><td>Apskatīt preci, demonstrēt lietošanu</td><td>Neverbālo signālu nozīmi precizē sarunā</td></tr>
+    <tr><th>Tālrunis</th><td>Uzreiz uzdot un precizēt jautājumus</td><td>Balss tonis, skaidrība un klausīšanās</td></tr>
+    <tr><th>E-pasts</th><td>Pārskatīt tāmi un salīdzināt nosacījumus</td><td>Precīza un loģiski sakārtota informācija</td></tr>
+    <tr><th>Čats / videozvans</th><td>Precizēt detaļas, pārrunāt materiālus</td><td>Izmantot kanāla iespējas konkrētajam jautājumam</td></tr>
+  </tbody></table>
+  <div class="channel-example"><span>BŪVNIECĪBAS PIEMĒRS</span><p>Zvans par vajadzībām <b>→</b> Tāme e-pastā <b>→</b> Detaļu apspriešana</p></div>
+          <footer class="footer"><span class="source">Referāta 1.2. apakšnodaļa · Daft &amp; Lengel, 1986; Dennis et al., 2008; Neslin et al., 2006</span><span class="number">04 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 4. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">1.2. Saziņas kanāli · aptuveni 1:05</span>
+        <p>Klātienē var apvienot sarunu ar fizisku apskati, kā darbā minētajā keramikas krūzes piemērā. Telefons palīdz ātri precizēt jautājumu, taču pārdevējs neredz sejas izteiksmi. E-pastā iespējams atgriezties pie tāmes un dokumentiem. Videozvans papildina sarunu ar vizuālu informāciju. Vienā sadarbībā kanālus var kombinēt. Būvniecībā vispirms pārrunā vajadzības, tad nosūta tāmi un vēlāk precizē detaļas. Pamatprasība ir saglabāt konsekventu informāciju, pārejot no viena kanāla uz citu.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 05: Kontakts pārdošanas procesā -->
+    <article class="slide" id="slide-5" data-title="Kontakts pārdošanas procesā" data-section="1.3. Pārdošanas process" data-duration="65">
+      <div class="frame">
+        <section class="canvas  " aria-label="5. Kontakts pārdošanas procesā">
+
+  <p class="eyebrow">1.3. PĀRDOŠANAS PROCESS</p>
+  <h2>Kontakts turpinās <em>pēc pirmās sarunas</em></h2>
+  <div class="process-columns">
+    <div><h3>Sagatavošanās</h3><ol start="1"><li><span>01</span><div>Klientu apzināšana<small>Kam piedāvājums var būt piemērots?</small></div></li><li><span>02</span><div>Sagatavošanās saziņai<small>Ko jau zinām un ko noskaidrosim?</small></div></li></ol></div>
+    <div><h3>Dialogs un izvēle</h3><ol start="3"><li><span>03</span><div>Sākotnējais kontakts<small>Izveidot dialogu</small></div></li><li><span>04</span><div>Piedāvājums<small>Saistīt iespējas ar vajadzībām</small></div></li><li><span>05</span><div>Iebildumu apspriešana<small>Noskaidrot šaubu iemeslus</small></div></li><li><span>06</span><div>Darījuma noslēgšana<small>Precizēt nosacījumus</small></div></li></ol></div>
+    <div><h3>Turpmākā sadarbība</h3><ol start="7"><li><span>07</span><div>Pēcpārdošanas atbalsts<small>Pārbaudīt izpildi un risināt problēmas</small></div></li></ol><p class="process-note">Posmi var pārklāties un prasīt vairākas sarunas.</p></div>
+  </div>
+          <footer class="footer"><span class="source">Referāta 1.3. apakšnodaļa · Moncrief &amp; Marshall, 2005; Dubinsky, 1980</span><span class="number">05 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 5. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">1.3. Pārdošanas process · aptuveni 1:05</span>
+        <p>Darbs izmanto septiņu posmu pārdošanas procesa ietvaru. Pirmie divi posmi sagatavo kontaktu, bet trešajā sākas tieša saziņa. Piedāvājumu saista ar vajadzībām, iebildumus izmanto, lai noskaidrotu šķēršļus, un noslēgumā vienojas par pirkumu. Pēc tam nepieciešams atbalsts un izpildes pārbaude. Modelis nav mehāniska secība visām situācijām. Piemēram, apspriežot piedāvājumu, var atgriezties pie vajadzību precizēšanas. Vienošanās par nākamo tikšanos ir noderīgs starprezultāts, taču vēl nav noslēgts darījums.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 06: Kompetence sarunā -->
+    <article class="slide" id="slide-6" data-title="Kompetence sarunā" data-section="2.1. Profesionālā kompetence" data-duration="55">
+      <div class="frame">
+        <section class="canvas  " aria-label="6. Kompetence sarunā">
+
+  <p class="eyebrow">2.1. PROFESIONĀLĀ KOMPETENCE</p>
+  <h2>Zināšanas iegūst vērtību <em>sarunā</em></h2>
+  <div class="competence-list">
+    <div><span>01</span><h3>Produkta pārzināšana</h3><p>Salīdzināt iespējas un ierobežojumus.</p></div>
+    <div><span>02</span><h3>Saprotams skaidrojums</h3><p>Atbildēt uz jautājumu klientam piemērotā detalizācijā.</p></div>
+    <div><span>03</span><h3>Klausīšanās</h3><p>Precizēt vajadzību un pārbaudīt saprasto.</p></div>
+    <div><span>04</span><h3>Atbildība par informāciju</h3><p>Atzīt, kas vēl jāpārbauda, un izvairīties no nepamatotiem solījumiem.</p></div>
+  </div>
+          <footer class="footer"><span class="source">Referāta 2.1. apakšnodaļa · Verbeke et al., 2011; Agnihotri et al., 2009; Itani et al., 2019</span><span class="number">06 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 6. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.1. Profesionālā kompetence · aptuveni 0:55</span>
+        <p>Kompetence ietver gan produkta zināšanas, gan to izmantošanu klienta situācijā. Nepieredzējušam klientam jāizskaidro termini, zinošam klientam var būt vajadzīgs tehnisks salīdzinājums. Klausoties pārdevējs iegūst informāciju, kuras sākotnēji trūka. Sarunas gaitā var apkopot saprasto un lūgt apstiprinājumu. Svarīgas ir arī pilnvaru un zināšanu robežas. Ja atbilde nav zināma, profesionāla rīcība ir to pārbaudīt un norādīt, kad klients saņems atbildi. Tieši šos elementus iespējams vērtēt konkrētā sarunā.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 07: Kad mainās klienta prioritāte -->
+    <article class="slide" id="slide-7" data-title="Kad mainās klienta prioritāte" data-section="2.1. Loģistikas piemērs" data-duration="65">
+      <div class="frame">
+        <section class="canvas  " aria-label="7. Kad mainās klienta prioritāte">
+
+  <p class="eyebrow">ILUSTRATĪVS PIEMĒRS NO DARBA</p>
+  <h2>“Vai kravu var piegādāt<br><em>līdz piektdienai?</em>”</h2>
+  <div class="split case-comparison">
+    <div><span class="case-label">IZŠĶIROŠS IR TERMIŅŠ</span><h3>Pārbaudīt izpildāmību</h3><p>Saņemšanas vieta, kravas gatavība un piegādes iespējas.</p><blockquote>“Precizēšu apstākļus un pārbaudīšu iespējas.”</blockquote></div>
+    <div><span class="case-label">IZŠĶIROŠA IR CENA</span><h3>Precizēt izvēles robežas</h3><p>Budžets un iespēja vienoties par citiem piegādes nosacījumiem.</p><blockquote>“Kuri nosacījumi jums ir maināmi?”</blockquote></div>
+  </div>
+  <p class="bottom-line">“Parasti tas ir iespējams” vēl nepamato solījumu.</p>
+          <footer class="footer"><span class="source">Referāta 1.1. un 2.1. apakšnodaļa · Ilustratīva situācija</span><span class="number">07 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 7. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.1. Loģistikas piemērs · aptuveni 1:05</span>
+        <p>Šis ir ilustratīvs piemērs, nevis reāli izmērīta klientu eksperimenta rezultāts. Darbā aplūkots jautājums par kravas piegādi līdz piektdienai un cena kā iespējams izvēles apsvērums. Ja termiņš ir obligāts, vispirms pārbauda izpildāmību. Ja galvenais ierobežojums ir cena, jānoskaidro, kuri nosacījumi klientam ir maināmi. Abos gadījumos nepieciešama precizēšana. Uz slaida redzamās atbildes ir šīs idejas ilustrācija. Profesionāla pārliecība nozīmē pamatot atbildi un atklāti atzīt pārbaudāmo.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 08: Četras saziņas situācijas -->
+    <article class="slide" id="slide-8" data-title="Četras saziņas situācijas" data-section="2.2. Klienta uzvedība" data-duration="80">
+      <div class="frame">
+        <section class="canvas  " aria-label="8. Četras saziņas situācijas">
+
+  <p class="eyebrow">2.2. INDIVIDUĀLĀ PIEEJA</p>
+  <h2>Klienta uzvedība maina <em>sarunas pieeju</em></h2>
+  <div class="matrix-axis-top">LIELĀKA INICIATĪVA SARUNĀ</div>
+  <div class="behavior-matrix" aria-label="Darbā izmantotais četru uzvedības situāciju iedalījums">
+    <div><span>DOMINĒJOŠI–NAIDĪGA</span><h3>Saglabāt lietišķumu</h3><p>Uzklausīt iebildumus.<br>Pamatot atbildi ar faktiem.</p></div>
+    <div><span>DOMINĒJOŠI–SILTA</span><h3>Veidot līdzvērtīgu dialogu</h3><p>Salīdzināt alternatīvas.<br>Argumentēt nosacījumus.</p></div>
+    <div><span>PAKĻĀVĪGI–NAIDĪGA</span><h3>Atvēlēt laiku</h3><p>Respektēt distanci.<br>Piedāvāt palīdzību vēlāk.</p></div>
+    <div><span>PAKĻĀVĪGI–SILTA</span><h3>Precizēt klienta nostāju</h3><p>Pārbaudīt saprasto.<br>Palīdzēt formulēt izvēli.</p></div>
+  </div>
+  <div class="matrix-axis-bottom">MAZĀKA INICIATĪVA SARUNĀ</div>
+  <p class="matrix-caption">Situācijas raksturojums, nevis nemainīgs cilvēka tips. Prasīgums pats par sevi nenozīmē naidīgumu.</p>
+          <footer class="footer"><span class="source">Referāta 2.2. apakšnodaļas analītiskais iedalījums · Pielāgošanās princips: Spiro &amp; Weitz, 1990</span><span class="number">08 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 8. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.2. Klienta uzvedība · aptuveni 1:20</span>
+        <p>Darbā izmantots iedalījums pēc klienta iniciatīvas un attieksmes. Kreisajā pusē ir noraidošāka, labajā labvēlīgāka attieksme. Šī ir darba analītiska shēma, nevis diagnoze vai Spiro un Weitz izstrādāta četru tipu klasifikācija. Adaptīvās pārdošanas literatūra pamato vajadzību mainīt pieeju. Aktīvi noraidošā sarunā saglabā lietišķumu. Atturīgam klientam dod laiku. Draudzīgas piekrišanas gadījumā pārbauda saprasto. Aktīvā un labvēlīgā sarunā salīdzina alternatīvas. Vienlaikus klienta klusēšana pati par sevi nepierāda naidīgumu, bet prasīgi jautājumi var būt pilnīgi pamatoti.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 09: Pārdevēja iesaistes līdzsvars -->
+    <article class="slide" id="slide-9" data-title="Pārdevēja iesaistes līdzsvars" data-section="2.2. Iesaistes intensitāte" data-duration="60">
+      <div class="frame">
+        <section class="canvas sage " aria-label="9. Pārdevēja iesaistes līdzsvars">
+
+  <p class="eyebrow">2.2. INDIVIDUĀLĀ PIEEJA</p>
+  <h2>Palīdzības apjoms atbilst <em>klientam</em></h2>
+  <div class="balance-diagram" aria-label="No pārāk pasīvas līdz pārāk uzstājīgai iesaistei">
+    <div><span>PĀRĀK PASĪVI</span><h3>Klients paliek<br>bez skaidrojuma</h3></div>
+    <div class="balance-center"><span>PIEMĒROTA IESAISTE</span><h3>Atbalsts<br>izvēles veikšanai</h3></div>
+    <div><span>PĀRĀK UZSTĀJĪGI</span><h3>Palīdzība kļūst<br>par spiedienu</h3></div>
+  </div>
+  <div class="split variations"><p><strong>Zinošs klients</strong>Konkrēta atbilde un vajadzīgie tehniskie dati.</p><p><strong>Nepieredzējis klients</strong>Izskaidrot atšķirības un lietošanas piemērotību.</p></div>
+  <p class="bottom-line">Līdzsvars nenozīmē vienādu runāšanas laiku.</p>
+          <footer class="footer"><span class="source">Referāta 2.1., 2.2. un 2.4. apakšnodaļa</span><span class="number">09 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 9. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.2. Iesaistes intensitāte · aptuveni 1:00</span>
+        <p>Pārdevēja iesaiste var būt gan nepietiekama, gan pārmērīga. Klientam, kurš zina konkrētu modeli, nav obligāti vajadzīgs garš ievads. Savukārt cilvēkam, kurš nepārzina matraču īpašības, ar modeļu parādīšanu var nepietikt. Viņam jāpalīdz saprast atšķirības. Pielāgošanās nenozīmē piekrist visam vai pārņemt agresīvu attieksmi. Tā nozīmē nodrošināt klientam nepieciešamo palīdzību un respektēt atteikumu. Tādēļ vien runāšanas ilgums vai jautājumu skaits nav pietiekams kvalitātes vērtējums.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 10: Autores pieredze veikalā Douglas -->
+    <article class="slide" id="slide-10" data-title="Autores pieredze veikalā Douglas" data-section="2.2. Personīgās pieredzes analīze" data-duration="75">
+      <div class="frame">
+        <section class="canvas  " aria-label="10. Autores pieredze veikalā Douglas">
+
+  <p class="eyebrow">AUTORES PERSONĪGĀ PIEREDZE</p>
+  <h2>Laiks iepazīties<br><em>ar piedāvājumu</em></h2>
+  <div class="experience-story">
+    <div><span>APSKATE</span><p>Iespēja vispirms patstāvīgi orientēties preču klāstā.</p></div>
+    <div><span>KONSULTĀCIJA</span><p>Nogaidīta uzruna un atvērti jautājumi par vēlmēm.</p></div>
+    <div><span>IZVĒLE</span><p>Ieteikums kļūst atbilstošāks autores gaumei.</p></div>
+  </div>
+  <div class="experience-conclusion"><strong>Sākotnējs atteikums no konsultācijas var nozīmēt vēlmi saņemt to vēlāk.</strong><p>Viens pieredzes gadījums nedod pamatu secinājumiem par visiem klientiem vai uzņēmumu kopumā.</p></div>
+          <footer class="footer"><span class="source">Referāta 2.2. un 2.4. apakšnodaļa · Autores personīgā pieredze</span><span class="number">10 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 10. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.2. Personīgās pieredzes analīze · aptuveni 1:15</span>
+        <p>Šis ir darbā aprakstīts vienas autores personīgās pieredzes piemērs veikalā Douglas. Viņa bija gatavāka konsultācijai, kad bija dots laiks iepazīties ar smaržu klāstu. Vērtīga bija nogaidīta uzruna un atvērti jautājumi par gaumi un vēlmēm. No tā var analizēt uzrunas brīdi, jautājumu atbilstību un ieteikuma piemērotību. Tas nav aptaujas rezultāts un nav pamats vispārīgam veikala darbinieku vērtējumam. Piemērs palīdz parādīt, kā vienāda vēlme palīdzēt var izraisīt atšķirīgu klienta reakciju atkarībā no brīža.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 11: Pirkuma lēmumā iesaistītās personas -->
+    <article class="slide" id="slide-11" data-title="Pirkuma lēmumā iesaistītās personas" data-section="2.3. Iesaistīto personu lomas" data-duration="65">
+      <div class="frame">
+        <section class="canvas  " aria-label="11. Pirkuma lēmumā iesaistītās personas">
+
+  <p class="eyebrow">2.3. KONTAKTU ORGANIZĒŠANA</p>
+  <h2>Kas vēl piedalās <em>lēmuma pieņemšanā?</em></h2>
+  <div class="roles-layout">
+    <dl class="role-list"><div><dt>Lietotājs</dt><dd>Izmantos preci vai pakalpojumu</dd></div><div><dt>Ietekmētājs</dt><dd>Palīdz noteikt un izvērtēt prasības</dd></div><div><dt>Lēmuma pieņēmējs</dt><dd>Izvēlas pirkuma alternatīvu</dd></div><div><dt>Pirkuma veicējs</dt><dd>Organizē vienošanos ar piegādātāju</dd></div><div><dt>“Vārtsargs”</dt><dd>Kontrolē informācijas plūsmu</dd></div><div><dt>Iniciators</dt><dd>Rosina pirkuma nepieciešamību</dd></div></dl>
+    <div class="roles-example"><span>BIROJA MĒBEĻU PIEMĒRS</span><h3>Atšķirīgi jautājumi<br>vienam piedāvājumam</h3><p><b>Lietotājam</b><br>Izmēri un ērtums.</p><p><b>Pirkuma veicējam</b><br>Cena, piegāde un apmaksa.</p><small>Viena persona var pildīt vairākas lomas.</small></div>
+  </div>
+          <footer class="footer"><span class="source">Referāta 2.3. apakšnodaļa · Webster &amp; Wind, 1972; Pedersen, 2023</span><span class="number">11 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 11. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.3. Iesaistīto personu lomas · aptuveni 1:05</span>
+        <p>Klienta aktivitāte sarunā nepasaka, vai viņam ir tiesības pieņemt galīgo lēmumu. Organizāciju pirkumos iesaistās lietotāji, ietekmētāji, lēmuma pieņēmēji, pircēji un informācijas plūsmas kontrolētāji. Darbā aplūkots arī iniciators. Viena persona var pildīt vairākas lomas. Biroja mēbeļu piemērs parāda, kā vienam piedāvājumam vajadzīgs atšķirīgs pamatojums: lietotājam svarīgs ērtums, pirkuma veicējam arī piegāde un apmaksa. Pārdevējs var jautāt, kas vēl piedalīsies izvērtēšanā un kāda informācija nepieciešama saskaņošanai. Tas nenozīmē mazāk cienīt personu bez galīgā lēmuma tiesībām.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 12: Saziņas nepārtrauktība -->
+    <article class="slide" id="slide-12" data-title="Saziņas nepārtrauktība" data-section="2.3. Vienošanās un izpilde" data-duration="60">
+      <div class="frame">
+        <section class="canvas  " aria-label="12. Saziņas nepārtrauktība">
+
+  <p class="eyebrow">2.3. KONTAKTU ORGANIZĒŠANA</p>
+  <h2>Klientam saprotams <em>turpinājums</em></h2>
+  <div class="continuity">
+    <div><span>01</span><h3>Saglabāt prasības</h3><p>Iepriekš pārrunātais un nosūtītais piedāvājums.</p></div>
+    <div><span>02</span><h3>Vienoties par soli</h3><p>Kas ko precizēs un kurš turpinās saziņu?</p></div>
+    <div><span>03</span><h3>Nosaukt termiņu</h3><p>Kad klients saņems atbildi?</p></div>
+    <div><span>04</span><h3>Izpildīt solīto</h3><p>Turpināt arī tad, ja mainās kanāls vai darbinieks.</p></div>
+  </div>
+  <blockquote class="agreement">“Precizēšu piegādes iespējas un atbildēšu rīt līdz 12.00.”<small>Ilustratīvs skaidras vienošanās formulējums</small></blockquote>
+          <footer class="footer"><span class="source">Referāta 2.3. apakšnodaļa · CRM un vienošanos izpilde</span><span class="number">12 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 12. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.3. Vienošanās un izpilde · aptuveni 1:00</span>
+        <p>Kontaktu organizēšana savieno labu sarunu ar turpmāko sadarbību. Informāciju saglabā tā, lai cits darbinieks varētu turpināt darbu. Klientam nav atkārtoti jāskaidro jau noskaidrotie apstākļi. Sarunas beigās nepieciešams nākamais solis, atbildīgais un termiņš. Uz slaida redzamā vienošanās ir ilustratīvs piemērs. Atkārtotai uzrunai jābūt saprotamam iemeslam, piemēram, atbildes sniegšanai vai saskaņotai piedāvājuma apspriešanai. Vēlāk iespējams pārbaudīt, vai šo vienošanos izpildīja. Tā organizēšana savienojas ar kvalitātes novērtējumu.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 13: Trīs novērtēšanas skatījumi -->
+    <article class="slide" id="slide-13" data-title="Trīs novērtēšanas skatījumi" data-section="2.4. Novērtēšanas pieejas" data-duration="65">
+      <div class="frame">
+        <section class="canvas dark " aria-label="13. Trīs novērtēšanas skatījumi">
+
+  <p class="eyebrow">2.4. KONTAKTA NOVĒRTĒŠANA</p>
+  <h2>Trīs savstarpēji papildinoši <em>skatījumi</em></h2>
+  <div class="evaluation-columns">
+    <div><span>01</span><h3>Pārdevēja<br>rīcība</h3><p>Vai noskaidroja vajadzības un izpildīja vienošanos?</p><small>Nepieciešams konkrēts novērojums.</small></div>
+    <div><span>02</span><h3>Klienta<br>vērtējums</h3><p>Vai konsultācija bija saprotama un noderīga?</p><small>Jāņem vērā, kas izvēlējās atbildēt.</small></div>
+    <div><span>03</span><h3>Turpmākā<br>sadarbība</h3><p>Vai klients atgriežas vai pērk atkārtoti?</p><small>Rīcību ietekmē arī citi apstākļi.</small></div>
+  </div>
+  <p class="bottom-line">Viens rādītājs neatklāj visu kontakta kvalitāti.</p>
+          <footer class="footer"><span class="source">Referāta 2.4. apakšnodaļa · Darba autoru novērtēšanas pieeju kopsavilkums</span><span class="number">13 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 13. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.4. Novērtēšanas pieejas · aptuveni 1:05</span>
+        <p>Novērtējumā apvienojam to, ko pārdevējs izdarīja, kā klients to uztvēra un kas notika pēc tam. Novērojumā fiksē konkrētu rīcību, nevis vienkārši piešķir iespaidu par atsaucību. Klienta atsauksme palīdz saprast pieredzi, bet ne visi atbild. Atkārtoti pirkumi var liecināt par sadarbības turpinājumu, tomēr to ietekmē arī cena un pieejamība. Tādēļ vienāds skaitlis var slēpt dažādas situācijas. Ja starp šiem skatījumiem ir atšķirības, tās ir pamats papildu izpētei, nevis automātiskam secinājumam.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 14: Ko patiesībā mēra aptauja -->
+    <article class="slide" id="slide-14" data-title="Ko patiesībā mēra aptauja" data-section="2.4. Aptauju ierobežojumi" data-duration="70">
+      <div class="frame">
+        <section class="canvas  " aria-label="14. Ko patiesībā mēra aptauja">
+
+  <p class="eyebrow">2.4. KLIENTA PAUSTAIS VĒRTĒJUMS</p>
+  <h2>Ko tieši mēs <em>vērtējam?</em></h2>
+  <div class="survey-layout">
+    <div class="survey-questions"><span>JAUTĀJUMA TVĒRUMS</span><blockquote>“Kā patika<br>apmeklējums?”</blockquote><p class="question-detail">Cena, klāsts, gaidīšana un konsultācija.</p><blockquote class="specific">“Kā vērtējat<br>konsultāciju?”</blockquote><p class="question-detail">Konkrētāka pārdevēja un klienta mijiedarbība.</p></div>
+    <div class="survey-risks"><div><h3>Īsa atbilde</h3><p>Smaidiņš mazāk aizkavē, bet neizskaidro iemeslu.</p></div><div><h3>Atbildētāju atlase</h3><p>Atbildējušo pieredze var atšķirties no pārējo pieredzes.</p></div><div><h3>Vērtēšanas situācija</h3><p>Gaidāma atbilžu apspriešana var ietekmēt pausto kritiku.</p></div></div>
+  </div>
+  <p class="survey-caption">Jābūt iespējai nevērtēt konsultāciju, ja klients to nav saņēmis.</p>
+          <footer class="footer"><span class="source">Referāta 2.4. apakšnodaļa · Cho et al., 2023; Mukherjee et al., 2021</span><span class="number">14 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 14. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.4. Aptauju ierobežojumi · aptuveni 1:10</span>
+        <p>Smaidiņu vērtējums var būt ērts signāls, bet tam nepieciešams precīzs jautājums. Vispārīgu apmeklējumu ietekmē arī preces un cenas. Novērtējot konsultāciju, jautājumu formulē šaurāk. Īsāks formāts nav automātiski patiesāks, un vairāk atbilžu ne vienmēr atrisina atlases problēmu. Cho un līdzautoru pētījums aplūko vērtējumu sniegšanas izvēlīgumu. Mukherjee un līdzautori analizē gaidāmas saziņas ietekmi uz izteikto apmierinātību. No tā darbā izriet ieteikums dot iespēju atbildēt patstāvīgi. Nevar arī pieņemt, ka visās aptaujās atbild tikai neapmierinātie.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 15: Lojalitātes programmu interpretācija -->
+    <article class="slide" id="slide-15" data-title="Lojalitātes programmu interpretācija" data-section="2.4. Klienta turpmākā rīcība" data-duration="55">
+      <div class="frame">
+        <section class="canvas  " aria-label="15. Lojalitātes programmu interpretācija">
+
+  <p class="eyebrow">2.4. TURPMĀKĀ SADARBĪBA</p>
+  <h2>Dalība programmā ir <em>izpētāms signāls</em></h2>
+  <div class="loyalty-flow"><div><span>REĢISTRĀCIJA</span><h3>Klients<br>pievienojas</h3></div><div><span>IZMANTOŠANA</span><h3>Programmu<br>lieto praksē</h3></div><div><span>ATKĀRTOTI PIRKUMI</span><h3>Sadarbība<br>turpinās</h3></div></div>
+  <div class="split loyalty-factors"><p><strong>Iespējamie dalības iemesli</strong>Plānota atgriešanās vai tūlītējs atlaižu ieguvums.</p><p><strong>Iespējamie atteikšanās iemesli</strong>Reģistrācijas sarežģītība, dati vai neskaidri ieguvumi.</p></div>
+  <p class="bottom-line">Pievienoties var arī jau iepriekš lojāli klienti.</p>
+          <footer class="footer"><span class="source">Referāta 2.4. apakšnodaļa · Leenheer et al., 2007</span><span class="number">15 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 15. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.4. Klienta turpmākā rīcība · aptuveni 0:55</span>
+        <p>Programmas dati ļauj nošķirt reģistrēšanos, faktisko izmantošanu un atkārtotus pirkumus. Taču dalība pati par sevi nepierāda apmierinātību ar pārdevēja darbu. Klients var reģistrēties tikai atlaides dēļ, bet atteikties personas datu vai sarežģītas reģistrācijas dēļ. Leenheer un līdzautoru pētījumā būtiska ir pašatlase: programmā var iestāties cilvēki, kuri jau ir lojāli. Tādēļ dalībnieku atšķirīgu uzvedību nevar pilnībā piedēvēt programmai vai konkrētai konsultācijai. Šie dati papildina pārējos vērtēšanas avotus.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 16: Preces raksturs maina rādītāju -->
+    <article class="slide" id="slide-16" data-title="Preces raksturs maina rādītāju" data-section="2.4. Piemērots novērošanas laiks" data-duration="55">
+      <div class="frame">
+        <section class="canvas  " aria-label="16. Preces raksturs maina rādītāju">
+
+  <p class="eyebrow">2.4. NOVĒRTĒJUMA KONTEKSTS</p>
+  <h2>Rādītājs ir atkarīgs <em>no preces</em></h2>
+  <div class="split product-cases"><div><span>ILUSTRATĪVS PIEMĒRS</span><h3>Automašīna</h3><p>Īsā laikā atkārtots auto pirkums nav piemērots vienīgais kritērijs.</p><strong>Var vērtēt</strong><p>Atgriešanos uz apkopi vai konsultāciju.</p></div><div><span>ILUSTRATĪVS PIEMĒRS</span><h3>Matracis</h3><p>Jauns pirkums var nebūt vajadzīgs ilgu laiku.</p><strong>Var vērtēt</strong><p>Vai konsultācija palīdzēja izvēlēties un vai vajadzīgs papildu atbalsts.</p></div></div>
+  <p class="bottom-line">Augsta iesaiste izvēlē un reta iegāde ir atšķirīgi aspekti.</p>
+          <footer class="footer"><span class="source">Referāta 2.4. apakšnodaļa · Autoru piemēri un interpretācija</span><span class="number">16 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 16. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">2.4. Piemērots novērošanas laiks · aptuveni 0:55</span>
+        <p>Novērošanas laiks un rādītājs jāpielāgo precei. Automašīnas vai matrača pircējs var būt apmierināts un tomēr drīz neveikt jaunu pirkumu. Auto gadījumā var skatīt turpmāku apkopi vai konsultāciju. Matrača gadījumā svarīgāka var būt konsultācijas palīdzība izvēlē un atbalsts pēc pirkuma. Tie ir darbā apspriesti izvērtēšanas piemēri, nevis faktiskie mērījumi šajās nozarēs. Jānošķir arī augsta iesaiste no retas iegādes: tie var sakrist, bet nav viens un tas pats.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 17: Kopējais kontakta modelis -->
+    <article class="slide" id="slide-17" data-title="Kopējais kontakta modelis" data-section="Darba atziņu sintēze" data-duration="80">
+      <div class="frame">
+        <section class="canvas sage " aria-label="17. Kopējais kontakta modelis">
+
+  <p class="eyebrow">DARBA ATZIŅU SINTĒZE</p>
+  <h2>Situācija nosaka rīcību,<br><em>novērtējums palīdz to precizēt</em></h2>
+  <div class="model-diagram" aria-label="Situācija, pārdevēja rīcība, novērtējums un atgriezeniskā saite">
+    <div><span>IEVADS</span><h3>Situācija</h3><p>Klienta vajadzība<br>Zināšanas un uzvedība<br>Loma pirkumā<br>Kanāls un procesa posms</p></div>
+    <div><span>DARBĪBA</span><h3>Pārdevēja rīcība</h3><p>Kompetents skaidrojums<br>Piemērota iesaiste<br>Saskaņota saziņa<br>Vienošanās izpilde</p></div>
+    <div><span>IZVĒRTĒJUMS</span><h3>Novērtējums</h3><p>Novērotā rīcība<br>Klienta pieredze<br>Sasniegtais mērķis<br>Turpmākā sadarbība</p></div>
+  </div>
+  <div class="model-feedback"><span>ATGRIEZENISKĀ SAITE</span><p>Noskaidrotais palīdz pielāgot nākamo kontaktu.</p></div>
+          <footer class="footer"><span class="source">Referāta 1.1.–2.4. apakšnodaļu un secinājumu kopsavilkums</span><span class="number">17 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 17. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Darba atziņu sintēze · aptuveni 1:20</span>
+        <p>Šis ir referāta atziņu sintēzes modelis, nevis atsevišķi empīriski pārbaudīta skala. Sākumā skatāmies situāciju: vajadzību, zināšanas, uzvedību, lomu, kanālu un posmu. Tad izvēlamies rīcību, izmantojot kompetenci un piemērotu iesaisti, un organizējam vienošanās izpildi. Pēc tam apvienojam novērojumus, klienta pieredzi, mērķa sasniegšanu un turpmāko sadarbību. Vērtējums dod atgriezenisko saiti nākamajai saziņai. Tā vienā attēlā savienojas pirmās nodaļas procesa un kanālu skatījums ar otrās nodaļas prasībām un novērtēšanu.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 18: Secinājumi -->
+    <article class="slide" id="slide-18" data-title="Secinājumi" data-section="Noslēgums" data-duration="60">
+      <div class="frame">
+        <section class="canvas  " aria-label="18. Secinājumi">
+
+  <p class="eyebrow">SECINĀJUMI</p>
+  <h2>Kontakta kvalitāte veidojas<br><em>visā sadarbības gaitā</em></h2>
+  <div class="conclusions"><div><span>01</span><p>Rezultātu vērtē pēc konkrētās sarunas mērķa.</p></div><div><span>02</span><p>Kompetenci un iesaisti pielāgo klientam un saziņas uzdevumam.</p></div><div><span>03</span><p>Skaidras vienošanās un saglabāta informācija nodrošina turpinājumu.</p></div><div><span>04</span><p>Novērojumus, atsauksmes un sadarbības datus interpretē kopā ar kontekstu.</p></div></div>
+  <p class="closing-thought">Klientam noderīgs un uzņēmumam īstenojams risinājums ir pamats lietderīgai sadarbībai.</p>
+          <footer class="footer"><span class="source">Referāta secinājumi, 21. lpp.</span><span class="number">18 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 18. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Noslēgums · aptuveni 1:00</span>
+        <p>Noslēgumā apkopojam darba deviņus secinājumus četros savstarpēji saistītos punktos. Sarunai var būt dažādi mērķi. Kanāls un pārdevēja pieeja jāpielāgo klientam. Kontakts turpinās pēc pirmās sarunas un var pāriet pie cita darbinieka, tāpēc svarīga ir informācijas saglabāšana un izpilde. Vērtējot rezultātu, apvienojam dažādus avotus un ņemam vērā pirkuma nepieciešamību, cenu un citus apstākļus. Autoru galvenais skatījums ir klientam noderīga un uzņēmumam īstenojama sadarbība, kurā pārdevēja palīdzība dod pamatotu atbalstu izvēlei.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 19: Izmantotā literatūra 1/2 -->
+    <article class="slide" id="slide-19" data-title="Izmantotā literatūra 1/2" data-section="Avoti" data-duration="5">
+      <div class="frame">
+        <section class="canvas  source-slide" aria-label="19. Izmantotā literatūra 1/2">
+<p class="eyebrow">IESNIEGTĀ DARBA LITERATŪRA</p><h2>Avoti <em>1/2</em></h2><ol class="references" start="1"><li><b>Agnihotri, R., Rapp, A., &amp; Trainor, K. (2009).</b> Understanding the role of information communication in the buyer–seller exchange process: Antecedents and outcomes. <i>Journal of Business &amp; Industrial Marketing, 24(7), 474–486.</i><a href="https://doi.org/10.1108/08858620910986712" target="_blank" rel="noopener noreferrer">https://doi.org/10.1108/08858620910986712</a></li>
+<li><b>Cho, J., Aribarg, A., &amp; Manchanda, P. (2023).</b> Can firms benefit from integrating high-frequency survey measures with objective service quality data? <i>International Journal of Research in Marketing, 40(3), 513–533.</i><a href="https://doi.org/10.1016/j.ijresmar.2023.06.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijresmar.2023.06.001</a></li>
+<li><b>Daft, R. L., &amp; Lengel, R. H. (1986).</b> Organizational information requirements, media richness and structural design. <i>Management Science, 32(5), 554–571.</i><a href="https://www.jstor.org/stable/2631846" target="_blank" rel="noopener noreferrer">https://www.jstor.org/stable/2631846</a></li>
+<li><b>Dennis, A. R., Fuller, R. M., &amp; Valacich, J. S. (2008).</b> Media, tasks, and communication processes: A theory of media synchronicity. <i>MIS Quarterly, 32(3), 575–600.</i><a href="https://doi.org/10.2307/25148857" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/25148857</a></li>
+<li><b>Dubinsky, A. J. (1980).</b> A factor analytic study of the personal selling process. <i>Journal of Personal Selling &amp; Sales Management, 1(1), 26–33.</i><a href="https://www.jstor.org/stable/40471117" target="_blank" rel="noopener noreferrer">https://www.jstor.org/stable/40471117</a></li>
+<li><b>Eiropas Parlaments un Eiropas Savienības Padome. (2016).</b> Regula (ES) 2016/679 par personas datu aizsardzību (VDAR). <i>Eiropas Savienības Oficiālais Vēstnesis, L 119, 1–88.</i><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=lv" target="_blank" rel="noopener noreferrer">https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=lv</a></li>
+<li><b>Itani, O. S., Goad, E. A., &amp; Jaramillo, F. (2019).</b> Building customer relationships while achieving sales performance results: Is listening the holy grail of sales? <i>Journal of Business Research, 102, 120–130.</i><a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jbusres.2019.04.048</a></li>
+<li><b>Leenheer, J., van Heerde, H. J., Bijmolt, T. H. A., &amp; Smidts, A. (2007).</b> Do loyalty programs really enhance behavioral loyalty? An empirical analysis accounting for self-selecting members. <i>International Journal of Research in Marketing, 24(1), 31–47.</i><a href="https://doi.org/10.1016/j.ijresmar.2006.10.005" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijresmar.2006.10.005</a></li></ol>
+          <footer class="footer"><span class="source">Referāta izmantotā literatūra, 22.–23. lpp.</span><span class="number">19 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 19. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Avoti · aptuveni 0:05</span>
+        <p>Avoti pārņemti no iesniegtā referāta literatūras saraksta. Pilnās saites ir klikšķināmas. Praktiskās ilustrācijas un autores personīgā pieredze slaidos ir nošķirtas no literatūras atziņām. Avotu slaidi paredzēti uzziņai, nevis visu ierakstu nolasīšanai.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 20: Izmantotā literatūra 2/2 -->
+    <article class="slide" id="slide-20" data-title="Izmantotā literatūra 2/2" data-section="Avoti" data-duration="5">
+      <div class="frame">
+        <section class="canvas  source-slide" aria-label="20. Izmantotā literatūra 2/2">
+<p class="eyebrow">IESNIEGTĀ DARBA LITERATŪRA</p><h2>Avoti <em>2/2</em></h2><ol class="references" start="9"><li><b>Moncrief, W. C., &amp; Marshall, G. W. (2005).</b> The evolution of the seven steps of selling. <i>Industrial Marketing Management, 34(1), 13–22.</i><a href="https://doi.org/10.1016/j.indmarman.2004.06.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.indmarman.2004.06.001</a></li>
+<li><b>Mukherjee, A., Burnham, T., &amp; King, D. (2021).</b> Anticipated firm interaction can bias expressed customer satisfaction. <i>Journal of Retailing and Consumer Services, 59, 102379.</i><a href="https://doi.org/10.1016/j.jretconser.2020.102379" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jretconser.2020.102379</a></li>
+<li><b>Neslin, S. A., Grewal, D., Leghorn, R., Shankar, V., Teerling, M. L., Thomas, J. S., &amp; Verhoef, P. C. (2006).</b> Challenges and opportunities in multichannel customer management. <i>Journal of Service Research, 9(2), 95–112.</i><a href="https://doi.org/10.1177/1094670506293559" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/1094670506293559</a></li>
+<li><b>Palmatier, R. W., Dant, R. P., Grewal, D., &amp; Evans, K. R. (2006).</b> Factors influencing the effectiveness of relationship marketing: A meta-analysis. <i>Journal of Marketing, 70(4), 136–153.</i><a href="https://doi.org/10.1509/jmkg.70.4.136" target="_blank" rel="noopener noreferrer">https://doi.org/10.1509/jmkg.70.4.136</a></li>
+<li><b>Pedersen, C. L. (2023).</b> The IT buying center: Integrating the buying center and IT governance. <i>Industrial Marketing Management, 110, 46–55.</i><a href="https://doi.org/10.1016/j.indmarman.2023.02.007" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.indmarman.2023.02.007</a></li>
+<li><b>Spiro, R. L., &amp; Weitz, B. A. (1990).</b> Adaptive selling: Conceptualization, measurement, and nomological validity. <i>Journal of Marketing Research, 27(1), 61–69.</i><a href="https://doi.org/10.2307/3172551" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/3172551</a></li>
+<li><b>Verbeke, W., Dietz, B., &amp; Verwaal, E. (2011).</b> Drivers of sales performance: A contemporary meta-analysis. Have salespeople become knowledge brokers? <i>Journal of the Academy of Marketing Science, 39, 407–428.</i><a href="https://doi.org/10.1007/s11747-010-0211-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11747-010-0211-8</a></li>
+<li><b>Webster, F. E., Jr., &amp; Wind, Y. (1972).</b> A general model for understanding organizational buying behavior. <i>Journal of Marketing, 36(2), 12–19.</i><a href="https://doi.org/10.2307/1250972" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/1250972</a></li></ol>
+          <footer class="footer"><span class="source">Referāta izmantotā literatūra, 22.–23. lpp.</span><span class="number">20 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 20. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Avoti · aptuveni 0:05</span>
+        <p>Avoti pārņemti no iesniegtā referāta literatūras saraksta. Pilnās saites ir klikšķināmas. Praktiskās ilustrācijas un autores personīgā pieredze slaidos ir nošķirtas no literatūras atziņām. Avotu slaidi paredzēti uzziņai, nevis visu ierakstu nolasīšanai.</p>
+      </aside>
+    </article>
+
+    <!-- SLAIDS 21: Paldies par uzmanību! -->
+    <article class="slide" id="slide-21" data-title="Paldies par uzmanību!" data-section="Noslēgums" data-duration="10">
+      <div class="frame">
+        <section class="canvas dark thanks" aria-label="21. Paldies par uzmanību!">
+
+  <p class="eyebrow">KLIENTU UN PĀRDEVĒJU KONTAKTU VEIDOŠANA</p>
+  <h2>Paldies<br>par <em>uzmanību!</em></h2>
+  <p class="thanks-authors">Arta Lazdāne un Toms Vildžūns</p>
+  <p class="thanks-question">Jautājumi un diskusija</p>
+          <footer class="footer"><span class="source">Latvijas Universitāte · 2026</span><span class="number">21 / 21</span></footer>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes 21. slaidam">
+        <h3>Runātāja piezīmes</h3><span class="note-time">Noslēgums · aptuveni 0:10</span>
+        <p>Paldies par uzmanību! Esam gatavi jautājumiem un diskusijai par piemēriem, pielāgošanos klientam un kontakta kvalitātes novērtēšanu.</p>
+      </aside>
+    </article>
+  </main>
+  <nav class="toolbar" aria-label="Prezentācijas vadība">
+    <button id="previous" aria-label="Iepriekšējais slaids" title="Iepriekšējais slaids (←)">←</button>
+    <span class="counter" id="counter" aria-live="polite" aria-atomic="true">01 / 21</span>
+    <button id="next" aria-label="Nākamais slaids" title="Nākamais slaids (→)">→</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="present" class="primary" aria-pressed="true" title="Prezentēt / pārskats (P)">Pārskats</button>
+    <button id="outline-button" title="Slaidu saturs (G)">Saturs</button>
+    <button id="notes" aria-pressed="false" title="Runātāja piezīmes (N)">Piezīmes</button>
+    <button id="full" title="Pilnekrāns (F)">Pilnekrāns</button>
+    <button id="print" title="Drukāt visus slaidus vai saglabāt kā PDF">PDF</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="clock" aria-pressed="false" title="Sākt vai apturēt taimeri (T)">Taimeris</button>
+    <span id="timer" class="timer">0:00</span>
+    <button id="blank-button" aria-pressed="false" title="Tumšs ekrāns (B)">Aptumšot</button>
+    <button id="help-button" aria-label="Vadības palīdzība" title="Palīdzība (?)">?</button>
+  </nav>
+  <div id="progress" class="progress" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="blank" class="blank-screen" role="button" tabindex="0" aria-label="Atgriezties prezentācijā" hidden>Nospied jebkuru taustiņu vai pieskaries, lai turpinātu.</div>
+  <dialog id="outline" aria-labelledby="outline-title"><div class="dialog-top"><h2 id="outline-title">Prezentācijas saturs</h2><button class="close" data-close="outline" aria-label="Aizvērt saturu">Aizvērt</button></div><ol id="outline-list" class="outline-list"></ol></dialog>
+  <dialog id="help" aria-labelledby="help-title"><div class="dialog-top"><h2 id="help-title">Vadība un PDF</h2><button class="close" data-close="help" aria-label="Aizvērt palīdzību">Aizvērt</button></div>
+    <dl class="help-grid"><dt>← / → / atstarpe</dt><dd>Pārslēgt slaidu</dd><dt>Home / End</dt><dd>Pirmais / pēdējais slaids</dd><dt>P</dt><dd>Prezentēšana / visu slaidu pārskats</dd><dt>N / F / G</dt><dd>Piezīmes / pilnekrāns / saturs</dd><dt>T / R</dt><dd>Sākt vai apturēt / atiestatīt taimeri</dd><dt>B</dt><dd>Aptumšot ekrānu</dd><dt>Esc</dt><dd>Aizvērt dialogu vai atgriezties pārskatā</dd></dl>
+    <div class="help-bottom"><p>Plānotais stāstījums: <strong id="planned">18:40</strong>. Avotu slaidi paredzēti uzziņai. Telefonā slaidus var pārslēgt arī ar horizontālu vilcienu.</p><p style="margin-top:12px">Poga <strong>PDF</strong> atver pārlūka drukāšanu. Izvēlies <strong>Saglabāt kā PDF</strong> un izslēdz drukas galvenes un kājenes. Katram slaidam ir sava 16:9 lapa; piezīmes un vadība netiek drukāta.</p><button id="reset-timer" class="close" style="margin-top:18px">Atiestatīt taimeri</button></div>
+  </dialog>
+  <script>
+
+/* ================================================================
+   5. VADĪBA. Slaidu saturu var labot iepriekš esošajos <article>.
+   Slaidu skaits, satura rādītājs un numerācija atjaunojas automātiski.
+   ================================================================ */
+(() => {
+  'use strict';
+  const slides = [...document.querySelectorAll('.slide')];
+  const $ = id => document.getElementById(id);
+  const secondsLabel = n => `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+  const readHash = () => {
+    const m = location.hash.match(/^#slide-(\d+)$/);
+    return m ? Math.min(slides.length-1, Math.max(0,Number(m[1])-1)) : 0;
+  };
+  let current = readHash(), presenting = true, elapsed = 0, running = false, startedAt = 0, toastId;
+  const accessGrant = history.state && history.state.macibasAccess;
+  const planned = slides.reduce((n,s) => n + Number(s.dataset.duration || 0),0);
+  $('planned').textContent = secondsLabel(planned);
+
+  function fit() {
+    slides.forEach(s => {
+      const width=s.querySelector('.frame').getBoundingClientRect().width;
+      if(width) s.querySelector('.canvas').style.setProperty('--scale',width/1440);
+    });
+  }
+  function sync() {
+    slides.forEach((s,i) => {
+      s.classList.toggle('active',i===current);
+      s.inert = presenting && i!==current;
+      const n=s.querySelector('.number');
+      n.textContent=`${String(i+1).padStart(2,'0')} / ${slides.length}`;
+    });
+    $('counter').textContent=`${String(current+1).padStart(2,'0')} / ${slides.length}`;
+    $('previous').disabled=current===0;
+    $('next').disabled=current===slides.length-1;
+    $('present').textContent=presenting?'Pārskats':'Prezentēt';
+    $('present').setAttribute('aria-pressed',String(presenting));
+    $('progress').style.width=`${(current+1)/slides.length*100}%`;
+    document.title=`${current+1}/${slides.length} · Klientu un pārdevēju kontakti`;
+    document.querySelectorAll('.outline-list button').forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+    requestAnimationFrame(fit);
+  }
+  function go(index,scroll=true) {
+    current=Math.min(slides.length-1,Math.max(0,index));
+    // Preserve the site's access grant when updating the slide address.
+    history.replaceState({...history.state,...(accessGrant?{macibasAccess:accessGrant}:{})},'',`#slide-${current+1}`);
+    sync();
+    if(!presenting && scroll) slides[current].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  function setPresentation(value) {
+    presenting=value;
+    document.body.classList.toggle('presenting',value);
+    sync();
+    if(!value) requestAnimationFrame(()=>slides[current].scrollIntoView({block:'start'}));
+  }
+  function toggleNotes() {
+    const on=document.body.classList.toggle('notes-on');
+    $('notes').setAttribute('aria-pressed',String(on));
+    requestAnimationFrame(fit);
+  }
+  function toast(message) {
+    clearTimeout(toastId); $('toast').textContent=message; $('toast').hidden=false;
+    toastId=setTimeout(()=>$('toast').hidden=true,4500);
+  }
+  async function fullscreen() {
+    try { if(document.fullscreenElement) await document.exitFullscreen();
+      else {setPresentation(true);await document.documentElement.requestFullscreen();}
+    } catch {toast('Pilnekrānu vari ieslēgt arī ar pārlūka taustiņu F11.');}
+  }
+  function updateTimer() {
+    const value=elapsed+(running?Math.floor((Date.now()-startedAt)/1000):0);
+    $('timer').textContent=secondsLabel(value);
+    $('timer').title=`Pagājušais laiks ${secondsLabel(value)}. Plānotais stāstījums ${secondsLabel(planned)}.`;
+  }
+  function toggleTimer() {
+    if(running) {elapsed+=Math.floor((Date.now()-startedAt)/1000);running=false;}
+    else {startedAt=Date.now();running=true;}
+    $('clock').textContent=running?'Pauze':'Taimeris';
+    $('clock').setAttribute('aria-pressed',String(running)); updateTimer();
+  }
+  function resetTimer() {elapsed=0;startedAt=Date.now();updateTimer();toast('Taimeris atiestatīts.');}
+  function toggleBlank() {const blank=$('blank');blank.hidden=!blank.hidden;$('blank-button').setAttribute('aria-pressed',String(!blank.hidden));}
+  function openDialog(id) {const dialog=$(id);if(!dialog.open)dialog.showModal();}
+  slides.forEach((s,i)=>{
+    const li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';
+    const num=document.createElement('span'),title=document.createElement('span'),time=document.createElement('small');
+    num.textContent=String(i+1).padStart(2,'0');title.textContent=s.dataset.title;time.textContent=secondsLabel(Number(s.dataset.duration||0));
+    b.append(num,title,time);b.addEventListener('click',()=>{$('outline').close();go(i);});li.append(b);$('outline-list').append(li);
+  });
+  $('previous').addEventListener('click',()=>go(current-1));
+  $('next').addEventListener('click',()=>go(current+1));
+  $('present').addEventListener('click',()=>setPresentation(!presenting));
+  $('notes').addEventListener('click',toggleNotes);
+  $('full').addEventListener('click',fullscreen);
+  $('outline-button').addEventListener('click',()=>openDialog('outline'));
+  $('help-button').addEventListener('click',()=>openDialog('help'));
+  $('clock').addEventListener('click',toggleTimer);
+  $('reset-timer').addEventListener('click',resetTimer);
+  $('blank-button').addEventListener('click',toggleBlank);
+  $('blank').addEventListener('click',toggleBlank);
+  $('print').addEventListener('click',async()=>{await document.fonts.ready;window.print();});
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;
+    if(document.querySelector('dialog[open]'))return;
+    if(!$('blank').hidden){e.preventDefault();toggleBlank();return;}
+    // Space/Enter on a focused control keep their standard button action.
+    if((e.key===' '||e.key==='Enter')&&e.target.closest('button,a'))return;
+    const key=e.key.toLowerCase();
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+    else if(key==='p')setPresentation(!presenting);
+    else if(key==='n')toggleNotes();
+    else if(key==='f')fullscreen();
+    else if(key==='g')openDialog('outline');
+    else if(key==='t')toggleTimer();
+    else if(key==='r')resetTimer();
+    else if(key==='b')toggleBlank();
+    else if(key==='?'||key==='h')openDialog('help');
+    else if(e.key==='Escape'){setPresentation(false);}
+  });
+  let touchX=null,touchY=null;
+  $('deck').addEventListener('touchstart',e=>{if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
+  $('deck').addEventListener('touchend',e=>{if(!presenting||touchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)go(current+(dx<0?1:-1));touchX=null;touchY=null;},{passive:true});
+  const ro=new ResizeObserver(fit);slides.forEach(s=>ro.observe(s.querySelector('.frame')));
+  const io=new IntersectionObserver(entries=>{if(presenting)return;const best=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(best){current=slides.indexOf(best.target);sync();}},{threshold:[.3,.55,.8]});slides.forEach(s=>io.observe(s));
+  window.addEventListener('hashchange',()=>go(readHash(),false));
+  window.addEventListener('resize',fit);
+  document.fonts.ready.then(fit);
+  setInterval(updateTimer,1000);
+  setPresentation(true);updateTimer();
+})();
+
+  </script>
+</body>
+</html>
