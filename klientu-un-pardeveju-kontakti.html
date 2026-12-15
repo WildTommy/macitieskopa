@@ -22,7 +22,7 @@
   FAILA UZBŪVE
   A. Meta dati un piekļuves pārbaude
   B. Lasāms CSS
-  C. Slaidi 01–21 ar piezīmēm
+  C. Slaidi 01–15 ar piezīmēm
   D. Vadības elementi un JavaScript
   E. Iegultais fonts un licence (ikdienā nav jārediģē)
 -->
@@ -313,6 +313,58 @@ p { font-size: 27px; line-height: 1.4; }
 .thanks .end-question { position: absolute; right: 72px; bottom: 110px; color: var(--muted); font-size: 21px; }
 
 /* =============================================================
+   3B. PRAKTISKO PIEMĒRU IZKĀRTOJUMI (15 SLAIDU VERSIJA).
+   ============================================================= */
+.journey { gap: 42px 70px; }
+.journey h3 { font-size: 34px; }
+.journey p { font-size: 27px; }
+.autonomy { grid-template-columns: .75fr 1.65fr; }
+.autonomy-contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.autonomy-contrast > div { padding-top: 20px; border-top: 2px solid var(--ink); }
+.autonomy-contrast p { font-size: 27px; }
+.opinion { font-size: 25px; line-height: 1.4; padding-left: 24px; border-left: 3px solid var(--blue); }
+.autonomy .opinion { margin-top: 30px; }
+.inline-opinion { margin-top: 36px; max-width: 1190px; }
+.need-case .rule p { font-size: 28px; }
+.crm-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 65px; }
+.crm-record > div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 23px; line-height: 1.3; }
+.crm-record dt { font-weight: 700; }
+.crm-record dd { margin: 0; }
+.crm-slide .rule p { font-size: 26px; }
+.crm-slide .rule .small { font-size: 22px; }
+.digital-table { font-size: 24px; }
+.digital-table th, .digital-table td { padding-top: 17px; padding-bottom: 17px; }
+.digital-table tbody th { width: 235px; }
+.digital-table td:nth-child(2) { width: 430px; }
+.audit-table tbody th { width: 360px; }
+.audit-table td:nth-child(2) { width: auto; }
+.audit-table td, .audit-table th { padding-top: 21px; padding-bottom: 21px; }
+.audit-slide .inline-opinion { font-size: 24px; margin-top: 30px; }
+.four-faces { gap: 15px; }
+.four-faces svg { width: 76px; height: 76px; }
+.smiley-practice .terminal { padding: 30px 34px; }
+.smiley-practice .terminal .small { font-size: 23px; }
+.smiley-cases > div { border-top: 2px solid var(--ink); padding-top: 20px; }
+.smiley-cases > div + div { margin-top: 30px; }
+.smiley-cases h3 { font-size: 32px; margin-bottom: 15px; }
+.smiley-cases p { font-size: 25px; margin-bottom: 12px; }
+.smiley-cases .small { font-size: 20px; }
+.survey-questions { padding: 0; list-style: none; counter-reset: question; }
+.survey-questions li { counter-increment: question; font-size: 31px; line-height: 1.25; padding: 20px 0 24px 42px; border-top: 1px solid var(--line); position: relative; }
+.survey-questions li::before { content: counter(question) "."; position: absolute; left: 0; color: var(--blue); }
+.practical-survey .pitfalls p { font-size: 23px; }
+.return-table tbody th { width: 295px; }
+.return-table td:nth-child(2) { width: 470px; }
+.return-table { font-size: 25px; }
+.action-table tbody th { width: 590px; font-size: 25px; font-weight: 400; }
+.action-table td:nth-child(2) { width: auto; }
+.action-table td, .action-table th { padding-top: 24px; padding-bottom: 24px; }
+.compact-conclusions { margin-top: 34px; }
+.compact-conclusions li { padding: 17px 0; }
+.compact-conclusions p { font-size: 28px; line-height: 1.28; }
+.compact-conclusions p strong { color: white; }
+
+/* =============================================================
    4. RUNĀTĀJA PIEZĪMES UN VADĪBA. Tie neparādās PDF.
    ============================================================= */
 .notes { display: none; }
@@ -421,81 +473,41 @@ dialog p { font-size: 16px; line-height: 1.55; }
           <p class="authors">Arta Lazdāne un Toms Vildžūns
             <small>Preču realizācijas vadība, Rīga 2026</small>
           </p>
-          <p class="angle">Kā teorētiskās prasības<br>darbojas reālā saskarsmē?</p>
+          <p class="angle">No pirmās uzrunas<br>līdz pieredzes izvērtējumam</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
         <span class="note-time">Ievads, aptuveni 0:20</span>
-        <p>Mūsu darbs aplūko klienta un pārdevēja kontakta veidošanu un novērtēšanu. Prezentācijā uzmanību pievēršam brīžiem, kuros teorētiski pamatots princips saduras ar praktisku šķērsli. Izmantojam darba atziņas, personīgās pieredzes analīzi un saziņas tiesiskās prasības.</p>
+        <p>Aplūkosim klienta un pārdevēja kontaktu kā procesu. Katrā posmā jautāsim, ko pārdevējs var izdarīt praksē, kas viņam traucē un pēc kā varam vērtēt rezultātu. Mūsu skatījuma centrā ir noderīga palīdzība, saglabājot klienta iespēju pieņemt patstāvīgu lēmumu.</p>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 02: Kāpēc pareiza pieeja ne vienmēr izdodas?
+         SLAIDS 02: Kontaktu vērtē visā sadarbības gaitā
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-2" data-title="Kāpēc pareiza pieeja ne vienmēr izdodas?" data-duration="50" aria-label="2. Kāpēc pareiza pieeja ne vienmēr izdodas?">
-      <div class="frame">
-        <section class="canvas dark question">
-          <p class="kicker">Galvenais jautājums</p>
-          <h2>Kāpēc pareiza pieeja<br>ne vienmēr izdodas?</h2>
-          <div class="two">
-            <div>
-              <span class="label">Teorētiskais princips</span>
-              <p>Izprast vajadzības un palīdzēt klientam izvēlēties piemērotu risinājumu.</p>
-            </div>
-            <div>
-              <span class="label">Praktiskais pārbaudījums</span>
-              <p>Vai klients vēlas sarunu? Ko pārdevējs drīkst darīt? Kā saprast, vai palīdzība bija noderīga?</p>
-            </div>
-          </div>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Galvenais jautājums, aptuveni 0:50</span>
-        <p>Kontakts savieno klienta intereses ar uzņēmuma iespējām. Tomēr laba nodoma un produkta zināšanu vien nepietiek. Klients var nebūt gatavs konsultācijai, pārdevējam var trūkt informācijas vai saziņu ierobežot tiesiskās prasības. Mūsu jautājums ir, kā šādos apstākļos izvēlēties rīcību un vēlāk to godīgi novērtēt. Praktiskais skatījums šeit ir pieredzes un ierobežojumu analīze. Mēs neapgalvojam, ka esam izmērījuši viena uzņēmuma klientu apkalpošanas rezultātus.</p>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 03: Pārdošanas posmi praksē pārklājas
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-3" data-title="Pārdošanas posmi praksē pārklājas" data-duration="55" aria-label="3. Pārdošanas posmi praksē pārklājas">
+    <article class="slide" id="slide-2" data-title="Kontaktu vērtē visā sadarbības gaitā" data-duration="60" aria-label="2. Kontaktu vērtē visā sadarbības gaitā">
       <div class="frame">
         <section class="canvas ">
-          <p class="kicker">Kontakta veidošana</p>
-          <h2>Pārdošanas posmi praksē pārklājas</h2>
-          <div class="body process">
-            <ol class="steps" aria-label="Pārdošanas procesa septiņi posmi">
-              <li><span class="n">01</span><span>Potenciālo klientu apzināšana</span></li>
-              <li><span class="n">02</span><span>Sagatavošanās saziņai</span></li>
-              <li><span class="n">03</span><span>Sākotnējais kontakts</span></li>
-              <li><span class="n">04</span><span>Piedāvājuma apspriešana</span></li>
-              <li><span class="n">05</span><span>Iebildumu risināšana</span></li>
-              <li><span class="n">06</span><span>Darījuma noslēgšana</span></li>
-              <li><span class="n">07</span><span>Pēcpārdošanas atbalsts</span></li>
-            </ol>
-            <div class="practice">
-              <span class="label">Kas mainās praksē?</span>
-              <h3>Jauns jautājums var mainīt piedāvājumu</h3>
-              <p>Iebildums par cenu var atklāt iepriekš nenoskaidrotu vajadzību.</p>
-              <p class="small">Vienas sarunas rezultāts var būt arī precizētas prasības vai nākamā tikšanās.</p>
-            </div>
+          <p class="kicker">Procesa uzbūve</p>
+          <h2>Kontaktu vērtē visā sadarbības gaitā</h2>
+          <div class="body model journey">
+            <div><span class="n">01</span><section><h3>Uzrunāt</h3><p>Vai saziņa ir pieļaujama un klientam šobrīd vajadzīga?</p></section></div>
+            <div><span class="n">02</span><section><h3>Palīdzēt izvēlēties</h3><p>Vai noskaidrojam vajadzību un saglabājam klienta izvēles brīvību?</p></section></div>
+            <div><span class="n">03</span><section><h3>Izpildīt vienošanos</h3><p>Vai prasības un solījumi saglabājas, mainoties darbiniekam vai kanālam?</p></section></div>
+            <div><span class="n">04</span><section><h3>Novērtēt un uzlabot</h3><p>Vai savāktie dati palīdz saprast pieredzi un izvēlēties konkrētu uzlabojumu?</p></section></div>
           </div>
+          <p class="takeaway">Vienas sarunas rezultāts var būt arī precizēta vajadzība vai izpildīts solījums.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Kontakta veidošana, aptuveni 0:55</span>
-        <p>Septiņu posmu modelis palīdz saprast pārdevēja uzdevumus, tomēr konkrētā sarunā posmi var pārklāties. Apspriežot cenu, var izrādīties, ka klientam nevajag visas sākotnēji piedāvātās funkcijas. Tad pārdevējs atgriežas pie vajadzībām un pārskata risinājumu. Sarežģītā darījumā kontakts aptver vairākas sarunas. Tāpēc procesa novērtējumā svarīgi nošķirt noslēgtu pirkumu no lietderīga starprezultāta. Pēcpārdošanas atbalsts savukārt parāda, vai vienošanās ir izpildīta arī pēc pārdošanas.</p>
+        <span class="note-time">Procesa uzbūve, aptuveni 1:00</span>
+        <p>Teorētiski pārdošanas procesu var sadalīt vairākos posmos, taču prezentācijā tos apvienojam četros galvenajos blokos. Pirms uzrunas jāizvērtē tās pamats un piemērotība. Sarunā jānoskaidro, ko klients grib un cik daudz palīdzības vēlas. Pēc tam jānodrošina, ka sarunā panāktais nepazūd un solījums tiek izpildīts. Tikai tad var pamatoti vērtēt rezultātu. Pirkums ir viens iespējams iznākums, bet sarežģīta darījuma sākumā noderīgs rezultāts var būt arī skaidrs nākamais solis. Turpmāk katram blokam piesaistām praktisku piemēru un kritēriju, kuru var pārbaudīt.</p>
             <div class="sources"><strong>Avoti</strong>
               <a href="https://doi.org/10.1016/j.indmarman.2004.06.001" target="_blank" rel="noopener noreferrer">Moncrief un Marshall (2005). The evolution of the seven steps of selling</a>
             </div>
@@ -503,371 +515,196 @@ dialog p { font-size: 16px; line-height: 1.55; }
     </article>
 
     <!-- =========================================================
-         SLAIDS 04: Kanāls palīdz, bet rada arī ierobežojumus
+         SLAIDS 03: Sasniegt klientu vēl nenozīmē drīkstēt uzrunāt
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-4" data-title="Kanāls palīdz, bet rada arī ierobežojumus" data-duration="50" aria-label="4. Kanāls palīdz, bet rada arī ierobežojumus">
-      <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Saziņas sākums</p>
-          <h2>Kanāls palīdz, bet rada arī ierobežojumus</h2>
-          <table class="body comparison">
-            <thead><tr><th>Kanāls</th><th>Iespēja</th><th>Praktiskais šķērslis</th></tr></thead>
-            <tbody>
-              <tr><th>Klātiene</th><td>Apskatīt preci un uzreiz precizēt</td><td>Uzruna klientam var būt par agru</td></tr>
-              <tr><th>Tālrunis</th><td>Ātri pārrunāt neskaidro</td><td>Nav redzamas reakcijas, jāvērtē saziņas pieļaujamība</td></tr>
-              <tr><th>E-pasts</th><td>Salīdzināt piedāvājumus savā laikā</td><td>Neskaidru tekstu nevar uzreiz paskaidrot</td></tr>
-              <tr><th>Čats un video</th><td>Precizēt detaļas un kopīgot materiālus</td><td>Jāsaglabā iepriekš pārrunātā informācija</td></tr>
-            </tbody>
-          </table>
-          <p class="takeaway">Kanālu izvēlas pēc sarunas uzdevuma un klienta situācijas.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Saziņas sākums, aptuveni 0:50</span>
-        <p>Klātienē var demonstrēt preci, bet pārdevēja klātbūtne var radīt arī nevēlamu spiedienu. Telefonā var ātri precizēt jautājumus, taču nevar paļauties uz sejas izteiksmi. E-pastā klients var atkārtoti izlasīt tāmi, bet neskaidrs formulējums paliek bez tūlītēja skaidrojuma. Darbā aplūkotā būvniecības sadarbība parāda, kā šos kanālus kombinēt: pārrunāt vajadzības, nosūtīt tāmi un vēlāk precizēt detaļas. Tālāk apskatām vēl vienu praktisku robežu: tehniska iespēja sazināties pati par sevi nenosaka saziņas pieļaujamību.</p>
-            <div class="sources"><strong>Avoti</strong>
-              <a href="https://www.jstor.org/stable/2631846" target="_blank" rel="noopener noreferrer">Daft un Lengel (1986). Organizational Information Requirements, Media Richness and Structural Design</a>
-              <a href="https://doi.org/10.2307/25148857" target="_blank" rel="noopener noreferrer">Dennis, Fuller un Valacich (2008). Media, Tasks, and Communication Processes</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 05: Telemārketingā svarīgs ir saziņas mērķis
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-5" data-title="Telemārketingā svarīgs ir saziņas mērķis" data-duration="80" aria-label="5. Telemārketingā svarīgs ir saziņas mērķis">
+    <article class="slide" id="slide-3" data-title="Sasniegt klientu vēl nenozīmē drīkstēt uzrunāt" data-duration="85" aria-label="3. Sasniegt klientu vēl nenozīmē drīkstēt uzrunāt">
       <div class="frame">
         <section class="canvas law">
-          <p class="kicker">Saziņas sākums</p>
-          <h2>Telemārketingā svarīgs ir saziņas mērķis</h2>
-          <div class="body two">
-            <div>
-              <span class="label">Situāciju salīdzinājums</span>
-              <blockquote>“Precizējam jūsu<br>pasūtījuma piegādi.”</blockquote>
-              <p class="small">Saziņa pasūtījuma izpildei.</p>
-              <div class="sample">
-                <p>“Vēlamies piedāvāt jums<br>jaunu pakalpojumu.”</p>
-                <p class="small" style="margin-top:12px">Komerciāls piedāvājums.</p>
-              </div>
-            </div>
-            <div class="compact rule">
-              <h3>Pirms uzrunas jāvērtē</h3>
-              <p>Kam zvana un kādam nolūkam?</p>
-              <p>Vai izpildītas konkrētajai saziņai noteiktās prasības?</p>
-              <p>Kā klients var atteikties no turpmākiem piedāvājumiem?</p>
-              <p class="law-note">Uzņēmuma kontaktinformāciju nevar izmantot kā atļauju pārdot darbiniekam privāti.</p>
-            </div>
-          </div>
-          <p class="takeaway">Nolūka pārdēvēšana par “informēšanu” nemaina saziņas faktisko mērķi.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Saziņas sākums, aptuveni 1:20</span>
-        <p>DVI vadlīnijas nošķir pasūtījuma izpildei vajadzīgu zvanu no jauna piedāvājuma reklamēšanas. Arī fiziskas un juridiskas personas uzruna jāvērtē atšķirīgi. Komerciāliem zvaniem fiziskām personām jāievēro ISPL piekrišanas prasības. Uzņēmuma numuru nedrīkst izmantot, lai darbiniekam izteiktu privātu piedāvājumu, apejot šīs prasības. Šeit praktiskā robeža ir saziņas patiesais mērķis. Darbiniekam vajadzīga uzņēmuma noteikta kārtība, nevis minējums sarunas laikā. Redzamie teikumi ir situāciju ilustrācijas. Personas datu apstrādes prasības aplūkojam atsevišķi.</p>
-            <div class="sources"><strong>Avoti</strong>
-              <a href="https://www.dvi.gov.lv/lv/media/4370/download?attachment=" target="_blank" rel="noopener noreferrer">Datu valsts inspekcija. Personas datu apstrāde telemārketinga jomā, 4. nodaļa</a>
-              <a href="https://likumi.lv/ta/id/96619-informacijas-sabiedribas-pakalpojumu-likums" target="_blank" rel="noopener noreferrer">Informācijas sabiedrības pakalpojumu likums, 8. un 9. pants</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 06: E-pasta adrese vēl nedod brīvu pieeju
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-6" data-title="E-pasta adrese vēl nedod brīvu pieeju" data-duration="70" aria-label="6. E-pasta adrese vēl nedod brīvu pieeju">
-      <div class="frame">
-        <section class="canvas law">
-          <p class="kicker">Saziņas sākums</p>
-          <h2>E-pasta adrese vēl nedod brīvu pieeju</h2>
-          <p class="intro">Komerciālu ziņu sūtīšana fiziskām personām</p>
+          <p class="kicker">01 Uzrunāt</p>
+          <h2>Sasniegt klientu vēl nenozīmē drīkstēt uzrunāt</h2>
           <div class="body two">
             <div class="rule">
-              <span class="label">Pamatprincips</span>
-              <h3>Piekrišana vai likumā paredzētā kārtība esošam klientam</h3>
-              <p>Publiski atrodama adrese pati par sevi nav piekrišana reklāmai.</p>
-              <p class="small">Adreses iegūšana pasūtījumam un tās izmantošana mārketingam ir atšķirīgi nolūki.</p>
+              <h3>Tālrunis un e-pasts</h3>
+              <p>Pasūtījuma precizēšana un jauna piedāvājuma reklamēšana ir atšķirīgi nolūki.</p>
+              <p>Fiziskai personai adresētam komerciālam paziņojumam jāievēro piekrišanas prasības vai likumā paredzētie izņēmumi.</p>
             </div>
-            <div>
-              <span class="label">Esoša klienta gadījumā</span>
+            <div class="rule">
+              <h3>Praktiskās sekas</h3>
               <ul class="checks">
-                <li>Ziņas par līdzīgām paša pakalpojuma sniedzēja precēm vai pakalpojumiem</li>
-                <li>Klients sākotnēji nav iebildis</li>
-                <li>Katrā ziņā skaidra un bezmaksas atteikšanās iespēja</li>
+                <li>Jāzina, kāpēc konkrēto adresātu drīkst uzrunāt</li>
+                <li>Jānodrošina vajadzīgā informācija un atteikšanās iespēja</li>
+                <li>Personas datu izmantošanai jāievēro arī VDAR / GDPR</li>
               </ul>
             </div>
           </div>
-          <p class="takeaway">Saziņas plāns sākas ar adresātu atlasi, nevis tikai pārliecinoša teksta rakstīšanu.</p>
+          <p class="takeaway">Autoru vērtējums: juridiskajam skaidrojumam jābūt saprotamam, lai saruna nekļūtu par mehānisku skriptu.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Saziņas sākums, aptuveni 1:10</span>
-        <p>ISPL nosaka fiziskām personām adresētu komerciālu e-pastu sūtīšanas nosacījumus. Pamatā vajadzīga piekrišana. Likuma 9. panta otrā daļa paredz kārtību komercdarījumā iegūtai e-pasta adresei, ja vienlaikus izpildīti slaidā norādītie nosacījumi. Publiska adreses pieejamība pati par sevi nedod piekrišanu reklāmai. Praktiski uzņēmumam jāsaglabā informācija par saziņas pamatu un jāņem vērā atteikšanās. Personu nevar uzskatīt par neierobežoti sasniedzamu tikai tāpēc, ka tā reiz iepirkusies. Šis piemērs parāda, kā juridiskās prasības ietekmē gan saņēmēju loku, gan ziņas saturu.</p>
+        <span class="note-time">01 Uzrunāt, aptuveni 1:25</span>
+        <p>Attālināti tehniski var sasniegt daudz cilvēku, taču kontaktu saraksts vēl nepamato katru uzrunu. DVI vadlīnijas nošķir pasūtījuma izpildei vajadzīgu saziņu no jauna piedāvājuma reklamēšanas. Fiziskām personām adresētu komerciālu ziņu sūtīšanu regulē ISPL, tostarp piekrišanas prasības un noteiktā kārtība esošu klientu e-pastiem. Publiska adrese pati par sevi nav piekrišana reklāmai. Ja izmanto personas datus, papildus jāievēro VDAR. Autoru skatījumā pienākumi ietekmē gan uzrunājamo loku, gan sarunas saturu. Mehāniski nolasīts juridisks teksts var radīt distanci, taču arī regula prasa skaidru valodu. Praktiska prasība uzņēmumam ir iepriekš sakārtots saziņas pamats un klientam saprotams skaidrojums.</p>
             <div class="sources"><strong>Avoti</strong>
               <a href="https://likumi.lv/ta/id/96619-informacijas-sabiedribas-pakalpojumu-likums" target="_blank" rel="noopener noreferrer">Informācijas sabiedrības pakalpojumu likums, 8. un 9. pants</a>
               <a href="https://www.dvi.gov.lv/lv/media/4370/download?attachment=" target="_blank" rel="noopener noreferrer">Datu valsts inspekcija. Personas datu apstrāde telemārketinga jomā, 4. nodaļa</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 07: Tiesību skaidrojums kļūst par sarunas daļu
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-7" data-title="Tiesību skaidrojums kļūst par sarunas daļu" data-duration="65" aria-label="7. Tiesību skaidrojums kļūst par sarunas daļu">
-      <div class="frame">
-        <section class="canvas transparency">
-          <p class="kicker">Saziņas sākums</p>
-          <h2>Tiesību skaidrojums kļūst par sarunas daļu</h2>
-          <div class="body two">
-            <div>
-              <span class="label">VDAR / GDPR</span>
-              <p class="big">Personas datu izmantošanai vajadzīgs pamats un pārskatāma informācija.</p>
-              <p class="interpretation">Autoru skatījumā mehāniski nolasīts juridisks teksts var pārtraukt sarunas dabisko ritmu.</p>
-            </div>
-            <div class="questions">
-              <p>Kas un kāpēc izmanto manus datus?</p>
-              <p>Kāda informācija man jāsaņem?</p>
-              <p>Kā īstenot savas tiesības, tostarp iebilst pret tiešo mārketingu?</p>
-              <span class="small">Jānodrošina konkrētajai situācijai atbilstoša informācija.</span>
-            </div>
-          </div>
-          <p class="takeaway">Arī regula prasa īsu, saprotamu un viegli pieejamu skaidrojumu.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Saziņas sākums, aptuveni 1:05</span>
-        <p>Nošķiram divus jautājumus: vai drīkst nosūtīt komerciālu paziņojumu un uz kāda pamata apstrādā personas datus. VDAR nosaka pārskatāmības prasības un informēšanu atbilstoši situācijai. Tiešā mārketinga gadījumā cilvēkam ir tiesības iebilst pret datu apstrādi šim nolūkam. Autoru vērtējumā neveikli ieviests skripts var padarīt saziņu formālu. Taču pati regula prasa arī īsu un skaidru valodu. Tāpēc praktiskais uzdevums ir saglabāt vajadzīgo informāciju un izskaidrot to klientam saprotami. Slaidā redzamie jautājumi ir sarunas skatpunkts, nevis izsmeļošs juridiska paziņojuma paraugs.</p>
-            <div class="sources"><strong>Avoti</strong>
               <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=lv" target="_blank" rel="noopener noreferrer">Regula (ES) 2016/679, 5., 12.–14. un 21. pants</a>
             </div>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 08: Kompetence atklājas arī neērtā atbildē
+         SLAIDS 04: Palīdzībai jāatstāj vieta patstāvīgai izvēlei
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-8" data-title="Kompetence atklājas arī neērtā atbildē" data-duration="60" aria-label="8. Kompetence atklājas arī neērtā atbildē">
-      <div class="frame">
-        <section class="canvas competence">
-          <p class="kicker">Pārdevēja rīcība</p>
-          <h2>Kompetence atklājas arī neērtā atbildē</h2>
-          <div class="body two">
-            <div>
-              <span class="label">Ilustratīvs piemērs no darba</span>
-              <blockquote>“Vai kravu var piegādāt līdz piektdienai?”</blockquote>
-              <p class="small">Produkta pārzināšana palīdz tikai tad, ja pārdevējs pārbauda konkrētos apstākļus.</p>
-            </div>
-            <div class="response">
-              <h3>Jānoskaidro</h3>
-              <p style="margin-top:20px">Kravas gatavība, maršruts un faktiskās piegādes iespējas.</p>
-              <p style="margin-top:28px">“Pārbaudīšu iespējas un atbildēšu rīt līdz 12.00.”</p>
-              <small>Ilustratīvs atbildes formulējums</small>
-            </div>
-          </div>
-          <p class="takeaway">Pārliecinošs tonis neaizstāj pārbaudāmu informāciju.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Pārdevēja rīcība, aptuveni 1:00</span>
-        <p>Darbā kompetenci veido produkta zināšanas, klausīšanās un spēja skaidrot klientam saprotami. Loģistikas piemērā atbilde par termiņu ir atkarīga no konkrētiem apstākļiem. Ja pārdevējs tos vēl nezina, tūlītējs apstiprinājums būtu nepamatots. Praktiski profesionāla rīcība var būt atzīt pārbaudāmo un uzņemties atbildību par turpinājumu. Tas ir arī novērtējams: vai pārdevējs noskaidroja būtisko un atbildēja solītajā laikā? Šis ir darba idejas ilustrējums, nevis kāda loģistikas uzņēmuma izmērīts gadījums.</p>
-            <div class="sources"><strong>Avoti</strong>
-              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
-              <a href="https://doi.org/10.1007/s11747-010-0211-8" target="_blank" rel="noopener noreferrer">Verbeke, Dietz un Verwaal (2011). Drivers of sales performance: a contemporary meta-analysis</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 09: Iesaistes apjoms jāpielāgo sarunas gaitā
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-9" data-title="Iesaistes apjoms jāpielāgo sarunas gaitā" data-duration="75" aria-label="9. Iesaistes apjoms jāpielāgo sarunas gaitā">
+    <article class="slide" id="slide-4" data-title="Palīdzībai jāatstāj vieta patstāvīgai izvēlei" data-duration="100" aria-label="4. Palīdzībai jāatstāj vieta patstāvīgai izvēlei">
       <div class="frame">
         <section class="canvas ">
-          <p class="kicker">Pārdevēja rīcība</p>
-          <h2>Iesaistes apjoms jāpielāgo sarunas gaitā</h2>
-          <div class="body balance" aria-label="Pārdevēja iesaistes atšķirības">
-            <div><span class="label">Pārāk pasīvi</span><h3>Klients paliek bez palīdzības</h3><p>Pārdevējs tikai parāda modeļus.</p></div>
-            <div class="middle"><span class="label">Piemērota iesaiste</span><h3>Klients saprot savas iespējas</h3><p>Pārdevējs precizē un izskaidro būtisko.</p></div>
-            <div><span class="label">Pārāk uzstājīgi</span><h3>Konsultācija rada spiedienu</h3><p>Pārliecināšana turpinās pēc atteikuma.</p></div>
-          </div>
-          <div class="variations">
-            <div><h3>Zinošam klientam</h3><p>Konkrēta atbilde un vajadzīgie tehniskie dati.</p></div>
-            <div><h3>Nepieredzējušam klientam</h3><p>Palīdzība saprast atšķirības un piemērotību.</p></div>
-          </div>
-          <p class="takeaway">Līdzsvars nav vienāds runāšanas laiks. To parāda reakcija uz klienta vajadzību.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Pārdevēja rīcība, aptuveni 1:15</span>
-        <p>Teorētiski pārdevējam jāatrod līdzsvars starp sarunas vadīšanu un uzklausīšanu. Praksē viņš sākotnēji nezina klienta zināšanas un vēlamo iesaistes apjomu. Tāpēc pieeju pārbauda ar jautājumiem un klienta reakciju. Cilvēkam, kurš jau zina modeli, garš vispārīgs stāsts var būt lieks. Matrača pircējam bez priekšzināšanām var būt nepieciešams skaidrojums par atšķirībām. Pārlieka pasivitāte atstāj viņu vienu ar izvēli, bet pārlieka uzstājība atņem iespēju atteikties. Diagramma rāda konceptuālas atšķirības, nevis izmērītu optimālās iesaistes skalu.</p>
-            <div class="sources"><strong>Avoti</strong>
-              <a href="https://doi.org/10.2307/3172551" target="_blank" rel="noopener noreferrer">Spiro un Weitz (1990). Adaptive Selling: Conceptualization, Measurement, and Nomological Validity</a>
-              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 10: Douglas pieredzē nozīme bija uzrunas brīdim
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-10" data-title="Douglas pieredzē nozīme bija uzrunas brīdim" data-duration="75" aria-label="10. Douglas pieredzē nozīme bija uzrunas brīdim">
-      <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Pārdevēja rīcība</p>
-          <h2>Douglas pieredzē nozīme bija uzrunas brīdim</h2>
-          <div class="body douglas">
+          <p class="kicker">02 Palīdzēt izvēlēties</p>
+          <h2>Palīdzībai jāatstāj vieta patstāvīgai izvēlei</h2>
+          <div class="body douglas autonomy">
             <div>
               <p class="name">Douglas</p>
-              <p class="small">Darba autores personīgā pieredze smaržu izvēlē.</p>
-              <p class="small" style="margin-top:25px">Atsevišķa pieredze neļauj vērtēt visu uzņēmumu.</p>
+              <p class="small">Darba autores pieredze smaržu izvēlē.</p>
+              <p class="small" style="margin-top:24px">Nogaidīta uzruna un jautājumi par vēlmēm palīdzēja pieņemt konsultāciju.</p>
             </div>
-            <ol class="experience">
-              <li><span class="n">01</span><div><h3>Vispirms apskatīt piedāvājumu</h3><p>Tūlītēja konsultācija vēl nebija vajadzīga.</p></div></li>
-              <li><span class="n">02</span><div><h3>Saņemt palīdzību piemērotā brīdī</h3><p>Nogaidīta uzruna un jautājumi par vēlmēm.</p></div></li>
-              <li><span class="n">03</span><div><h3>Apspriest konkrētāku ieteikumu</h3><p>Piedāvājums atbilda autores gaumei.</p></div></li>
-            </ol>
+            <div>
+              <div class="autonomy-contrast">
+                <div><span class="label">Atbalsts</span><p>Piedāvāt palīdzību un reaģēt uz klienta atbildi.</p></div>
+                <div><span class="label">Spiediens</span><p>Turpināt pārliecināt, kad klients jau atteicies.</p></div>
+              </div>
+              <p class="opinion"><strong>Autoru viedoklis</strong><br>Pārmērīga sarunas vadīšana var mazināt vēlmi sadarboties. Klientam jāsaglabā kontrole pār izvēli.</p>
+            </div>
           </div>
-          <p class="takeaway">Sākotnējs atteikums no palīdzības var mainīties, kad klients orientējas piedāvājumā.</p>
+          <p class="takeaway">Sākotnējs atteikums no konsultācijas var nozīmēt vēlmi vispirms apskatīt piedāvājumu.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Pārdevēja rīcība, aptuveni 1:15</span>
-        <p>Šis ir mūsu darbā aprakstīts konkrētas autores pieredzes piemērs. Douglas veikalā viņa bija gatavāka konsultācijai pēc iespējas patstāvīgi iepazīties ar smaržu klāstu. Vērtīga bija nogaidīta uzruna un atvērti jautājumi par gaumi. Tas ļauj analizēt konsultācijas brīdi un ieteikuma atbilstību. Vienlaikus jānošķir novērotā pieredze no pieņēmumiem par darbinieku motīviem vai atalgojumu. Šis nav sistemātisks visu veikala darbinieku pētījums. Piemērs dod pamatotu jautājumu pārdevējam: vai klientam tagad vajag konsultāciju, vai iespēju vispirms apskatīties?</p>
+        <span class="note-time">02 Palīdzēt izvēlēties, aptuveni 1:40</span>
+        <p>Douglas piemērs ir konkrēta darba autores pieredze, nevis visa veikala darbības novērtējums. Viņa bija gatavāka saņemt ieteikumus pēc tam, kad pati bija iepazinusies ar smaržu klāstu. Tas parāda, ka palīdzības brīdis var būt tikpat svarīgs kā vēlme palīdzēt. Mūsu viedoklis: pārdevējam jābūt pieejamam un jāspēj virzīt sarunu, bet nevajag pārņemt klienta izvēli. Iespējams, reklāmu pārbagātība un komercializācija pastiprina daļas klientu vēlmi kontrolēt saziņu. To izvirzām kā iespējamu skaidrojumu, nevis mūsu pētījumā pierādītu tendenci. Praktiski pārdevējs var piedāvāt palīdzību, respektēt atteikumu un ļaut atgriezties pie konsultācijas vēlāk. Vērtējam viņa reakciju uz klientu, nevis tikai iniciēto sarunu skaitu.</p>
+            <div class="sources"><strong>Avoti</strong>
+              <a href="https://doi.org/10.2307/3172551" target="_blank" rel="noopener noreferrer">Spiro un Weitz (1990). Adaptive Selling: Conceptualization, Measurement, and Nomological Validity</a>
+              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
+            </div>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 11: Klienta rīcību var viegli pārprast
+         SLAIDS 05: Jautājums par cenu vēl neatklāj vajadzību
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-11" data-title="Klienta rīcību var viegli pārprast" data-duration="55" aria-label="11. Klienta rīcību var viegli pārprast">
+    <article class="slide" id="slide-5" data-title="Jautājums par cenu vēl neatklāj vajadzību" data-duration="85" aria-label="5. Jautājums par cenu vēl neatklāj vajadzību">
       <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Pārdevēja rīcība</p>
-          <h2>Klienta rīcību var viegli pārprast</h2>
-          <p class="intro">Darbā izmantotais uzvedības iedalījums palīdz izvēlēties pieeju, bet var radīt pārsteidzīgus secinājumus.</p>
-          <table class="body comparison observation">
-            <thead><tr><th>Ko novērojam?</th><th>Ko vēl nevar secināt?</th><th>Kā rīkoties?</th></tr></thead>
-            <tbody>
-              <tr><th>Aktīvi apšauba piedāvājumu</th><td>Ka klients ir naidīgs</td><td>Noskaidrot iebildumu un pamatot atbildi</td></tr>
-              <tr><th>Atbild īsi un maz iesaistās</th><td>Ka piedāvājums neinteresē</td><td>Dot laiku un precizēt, vai palīdzība vajadzīga</td></tr>
-              <tr><th>Draudzīgi visam piekrīt</th><td>Ka izvēle ir pārdomāta</td><td>Lūgt klientam formulēt savu vērtējumu</td></tr>
-            </tbody>
-          </table>
-          <p class="takeaway">Novērotu rīcību var aprakstīt precīzāk nekā piedēvēt cilvēkam nemainīgu tipu.</p>
+        <section class="canvas need-case">
+          <p class="kicker">02 Palīdzēt izvēlēties</p>
+          <h2>Jautājums par cenu vēl neatklāj vajadzību</h2>
+          <p class="intro">Darba piemērs: klients uzskata kafijas automātu par pārāk dārgu</p>
+          <div class="body two">
+            <div class="rule">
+              <span class="label">Pirmais pieņēmums</span>
+              <h3>“Jāpamato augstāka cena”</h3>
+              <p>Pārdevējs turpina stāstīt par funkcijām, kuras klientam var nebūt vajadzīgas.</p>
+            </div>
+            <div class="rule">
+              <span class="label">Vajadzības precizēšana</span>
+              <h3>“Ko jūs vēlaties pagatavot?”</h3>
+              <p>Vienkāršākam lietojumam piemērotāks var būt lētāks modelis.</p>
+            </div>
+          </div>
+          <p class="opinion inline-opinion"><strong>Autoru vērtējums:</strong> laba konsultācija palīdz saprast izvēles atšķirības. Klienta iebildums ir informācija, ar kuru strādāt.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Pārdevēja rīcība, aptuveni 0:55</span>
-        <p>Darbā uzvedība aplūkota pēc iniciatīvas un attieksmes dimensijām. Praktiski ir grūti ātri un droši noteikt, ko šie signāli nozīmē. Klusēšana var būt saistīta ar steigu, nedrošību vai vēlmi domāt patstāvīgi. Prasīgi jautājumi var būt pilnīgi pamatoti. Arī draudzīga piekrišana vēl neapliecina sapratni. Tāpēc saglabājam adaptīvās pieejas ideju, bet novērojumā fiksējam konkrētu uzvedību un pārdevēja atbildi. Subjektīvais spriedums kļūst pārbaudāmāks, ja var pateikt, ko cilvēks darīja un ko pārdevējs pēc tam mainīja.</p>
+        <span class="note-time">02 Palīdzēt izvēlēties, aptuveni 1:25</span>
+        <p>Šis ir darbā izmantots ilustratīvs piemērs. Iebildums par cenu var nozīmēt budžeta ierobežojumu, bet var nozīmēt arī to, ka klientam nevajag dārgākā modeļa iespējas. Teorijā pārdevējs noskaidro vajadzības, praksē viņam jāspēj pārbaudīt savu pirmo pieņēmumu. Ja turpina tikai argumentēt par kvalitāti, atbilde var nesasniegt klienta jautājumu. Noskaidrojot paredzēto lietojumu, var salīdzināt divus piemērotus risinājumus un izskaidrot atšķirības. Autoru ieskatā tas dod klientam lielāku patstāvību nekā mēģinājums viņu pārliecināt par vienu sākotnēji izvēlētu preci. Vērtējam, vai ieteikums balstās sarunā noskaidrotajā un vai pārdevējs saprotami paskaidro alternatīvas.</p>
             <div class="sources"><strong>Avoti</strong>
+              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
               <a href="https://doi.org/10.2307/3172551" target="_blank" rel="noopener noreferrer">Spiro un Weitz (1990). Adaptive Selling: Conceptualization, Measurement, and Nomological Validity</a>
             </div>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 12: Sarunas dalībnieks var nepieņemt lēmumu
+         SLAIDS 06: Solījumam jābūt konkrētam un izpildāmam
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-12" data-title="Sarunas dalībnieks var nepieņemt lēmumu" data-duration="50" aria-label="12. Sarunas dalībnieks var nepieņemt lēmumu">
+    <article class="slide" id="slide-6" data-title="Solījumam jābūt konkrētam un izpildāmam" data-duration="75" aria-label="6. Solījumam jābūt konkrētam un izpildāmam">
       <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Kontakta turpinājums</p>
-          <h2>Sarunas dalībnieks var nepieņemt lēmumu</h2>
-          <div class="body roles">
-            <dl class="role-lines">
-              <div><dt>Lietotājs</dt><dd>Vērtē piemērotību lietošanai</dd></div>
-              <div><dt>Ietekmētājs</dt><dd>Palīdz noteikt prasības</dd></div>
-              <div><dt>Lēmuma pieņēmējs</dt><dd>Izvēlas pirkuma alternatīvu</dd></div>
-              <div><dt>Pirkuma veicējs</dt><dd>Organizē vienošanos</dd></div>
-              <div><dt>“Vārtsargs”</dt><dd>Kontrolē informācijas plūsmu</dd></div>
-              <div><dt>Iniciators</dt><dd>Rosina pirkuma nepieciešamību</dd></div>
-            </dl>
-            <div class="rule">
-              <span class="label">Praktiskais jautājums</span>
-              <p class="practical-question">“Kas vēl piedalīsies piedāvājuma izvērtēšanā?”</p>
-              <p class="small">Aktīva saruna un interese vēl nenozīmē pilnvaras noslēgt darījumu.</p>
-              <p class="small" style="margin-top:24px">Viena persona var pildīt vairākas lomas.</p>
+        <section class="canvas competence">
+          <p class="kicker">03 Izpildīt vienošanos</p>
+          <h2>Solījumam jābūt konkrētam un izpildāmam</h2>
+          <div class="body two">
+            <div>
+              <span class="label">Ilustratīvs loģistikas piemērs no darba</span>
+              <blockquote>“Vai kravu var piegādāt līdz piektdienai?”</blockquote>
+              <p class="small">Ar pārliecinošu “parasti izdodas” nepietiek, ja iespējas vēl nav pārbaudītas.</p>
+            </div>
+            <div class="response">
+              <h3>Pārbaudāms turpinājums</h3>
+              <p style="margin-top:22px">“Precizēšu kravas gatavību un maršrutu. Atbildēšu rīt līdz 12.00.”</p>
+              <small>Ilustratīvs formulējums</small>
+              <p style="margin-top:28px">Pēc sarunas var pārbaudīt, vai atbilde sniegta laikā un vai tā ir pamatota.</p>
             </div>
           </div>
+          <p class="takeaway">Profesionāla rīcība ietver arī savu zināšanu un pilnvaru robežu atzīšanu.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Kontakta turpinājums, aptuveni 0:50</span>
-        <p>Organizāciju pirkumos kontaktā iesaistās vairākas lomas. Pārdevējs var saņemt detalizētus jautājumus no cilvēka, kurš tikai apkopo informāciju. Tādēļ vajadzīgs jautājums par izvērtēšanas un saskaņošanas kārtību. Darbā minētajā biroja mēbeļu piemērā lietotājs var vērtēt ērtumu, bet pirkuma veicējs piegādes un apmaksas nosacījumus. Atšķirīga informācija jāapvieno vienā piedāvājumā. Lomu izpratne palīdz organizēt turpinājumu, saglabājot cieņu pret katru iesaistīto personu.</p>
+        <span class="note-time">03 Izpildīt vienošanos, aptuveni 1:15</span>
+        <p>Kompetence praksē atklājas tajā, kā pārdevējs rīkojas ar jautājumu, uz kuru vēl nevar droši atbildēt. Loģistikas piemērā vajadzīgi konkrēti apstākļi, nevis tikai vispārīga pakalpojuma pārzināšana. Klients saņem skaidru nākamo soli un termiņu. Pārdevējs uzņemas atbildību par pārbaudi, neapsolot nepārbaudītu rezultātu. Sarunas kvalitāti pēc tam var vērtēt pēc vienošanās izpildes. Tas ir precīzāks pamats nekā iespaids, ka darbinieks runāja pārliecinoši. Atbildes pieklājība un noderīgums joprojām prasa klienta skatījumu. Lai vienošanās nepazustu līdz nākamajai saziņai, tā ir jāfiksē, un te praktisku lomu iegūst CRM.</p>
             <div class="sources"><strong>Avoti</strong>
-              <a href="https://doi.org/10.2307/1250972" target="_blank" rel="noopener noreferrer">Webster un Wind (1972). A General Model for Understanding Organizational Buying Behavior</a>
-              <a href="https://doi.org/10.1016/j.indmarman.2023.02.007" target="_blank" rel="noopener noreferrer">Pedersen (2023). The IT buying center: Integrating the buying center and IT governance</a>
+              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
             </div>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 13: Mainoties darbiniekam, var pazust informācija
+         SLAIDS 07: CRM saglabā vienošanos nākamajai sarunai
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-13" data-title="Mainoties darbiniekam, var pazust informācija" data-duration="55" aria-label="13. Mainoties darbiniekam, var pazust informācija">
+    <article class="slide" id="slide-7" data-title="CRM saglabā vienošanos nākamajai sarunai" data-duration="100" aria-label="7. CRM saglabā vienošanos nākamajai sarunai">
       <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Kontakta turpinājums</p>
-          <h2>Mainoties darbiniekam, var pazust informācija</h2>
-          <p class="intro">Ilustratīvs salīdzinājums, mainoties darbiniekam vai saziņas kanālam</p>
-          <div class="body handoff">
-            <div class="before">
-              <span class="label">Bez saglabātas informācijas</span>
-              <blockquote>“Lūdzu, izstāstiet<br>visu vēlreiz.”</blockquote>
-              <p class="small">Klients atkārto prasības.<br>Pārrunātie nosacījumi var atšķirties.</p>
+        <section class="canvas crm-slide">
+          <p class="kicker">03 Izpildīt vienošanos</p>
+          <h2>CRM saglabā vienošanos nākamajai sarunai</h2>
+          <div class="body crm-layout">
+            <div>
+              <span class="label">Ilustratīvs CRM ieraksts pēc sarunas</span>
+              <dl class="crm-record">
+                <div><dt>Vajadzība</dt><dd>Piegāde līdz piektdienai</dd></div>
+                <div><dt>Jāprecizē</dt><dd>Kravas gatavība un pārvadātāja iespējas</dd></div>
+                <div><dt>Nākamais solis</dt><dd>Nosūtīt apstiprinātu piedāvājumu</dd></div>
+                <div><dt>Atbildīgais</dt><dd>Sarunu turpinošais konsultants</dd></div>
+                <div><dt>Termiņš</dt><dd>Rīt līdz 12.00</dd></div>
+              </dl>
             </div>
-            <div class="gap" aria-hidden="true">/</div>
-            <div class="after">
-              <span class="label">Ar skaidru turpinājumu</span>
-              <blockquote>“Redzu jūsu prasības.<br>Precizēsim atlikušo.”</blockquote>
-              <p class="small">Saglabātais konteksts, nākamais solis, atbildīgais un termiņš.</p>
+            <div class="rule">
+              <h3>Ko tas dod praksē?</h3>
+              <p>Cits darbinieks var turpināt saziņu, neprasot visu izstāstīt vēlreiz.</p>
+              <p>Var pārbaudīt neizpildītus solījumus un savlaicīgi reaģēt.</p>
+              <p class="small">Ieraksts “grūts klients” šim uzdevumam palīdz mazāk nekā konkrētas prasības.</p>
             </div>
           </div>
-          <p class="takeaway">Informācijas uzskaite palīdz tikai tad, ja to izmanto nākamajā saziņā.</p>
+          <p class="takeaway">Autoru vērtējums: CRM vērtība rodas, kad saglabāto informāciju izmanto un uztur aktuālu.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Kontakta turpinājums, aptuveni 0:55</span>
-        <p>Darbā aplūkotā informācijas uzskaite ir praktisks savienojums starp kontaktu un sadarbības izpildi. Datubāze pati par sevi vēl negarantē nepārtrauktību: nākamajam darbiniekam informācija jāatrod, jāsaprot un jāizmanto. Jāsaglabā ar darījumu saistītās prasības un vienošanās, nevis nepamatoti vērtējumi par klienta raksturu. Pārdevējam jāpasaka, kurš atbildēs un kad. Izpildi pēc tam var pārbaudīt. Redzamie sarunas fragmenti ir ilustrācijas šīs atšķirības parādīšanai.</p>
+        <span class="note-time">03 Izpildīt vienošanos, aptuveni 1:40</span>
+        <p>CRM šajā prezentācijā nozīmē klientu attiecību vadības sistēmu. Tas nav tikai kontaktu saraksts. Piemērs turpina iepriekšējo situāciju un rāda, ko būtu lietderīgi saglabāt pēc sarunas. Ja kolēģis redz vajadzību, neatrisināto jautājumu, atbildīgo un termiņu, viņš var jēgpilni turpināt darbu. Savukārt sistēmā neievadīts solījums var pazust, pat ja pirmā saruna bijusi patīkama. Autoru ieskatā jāfiksē darījumam nepieciešami fakti un vienošanās, nevis nepamatoti rakstura vērtējumi. Jāzina arī, kas piedāvājumu vēl saskaņos. Informācija jāatjauno, kad klients maina prasības vai atbilde ir sniegta. Pati sistēmas esamība vēl nepierāda labu attiecību vadību.</p>
             <div class="sources"><strong>Avoti</strong>
               <a href="https://doi.org/10.1177/1094670506293559" target="_blank" rel="noopener noreferrer">Neslin un līdzautori (2006). Challenges and Opportunities in Multichannel Customer Management</a>
               <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=lv" target="_blank" rel="noopener noreferrer">Regula (ES) 2016/679, 5., 12.–14. un 21. pants</a>
@@ -876,62 +713,148 @@ dialog p { font-size: 16px; line-height: 1.55; }
     </article>
 
     <!-- =========================================================
-         SLAIDS 14: Vienu kontaktu vērtē no vairākām pusēm
+         SLAIDS 08: Digitālā aktivitāte vēl neizskaidro pieredzi
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-14" data-title="Vienu kontaktu vērtē no vairākām pusēm" data-duration="55" aria-label="14. Vienu kontaktu vērtē no vairākām pusēm">
+    <article class="slide" id="slide-8" data-title="Digitālā aktivitāte vēl neizskaidro pieredzi" data-duration="105" aria-label="8. Digitālā aktivitāte vēl neizskaidro pieredzi">
       <div class="frame">
-        <section class="canvas dark">
-          <p class="kicker">Novērtēšana</p>
-          <h2>Vienu kontaktu vērtē no vairākām pusēm</h2>
-          <div class="body three evidence">
-            <div class="rule"><span class="label">01</span><h3>Pārdevēja<br>rīcība</h3><p>Vai noskaidroja vajadzību un izpildīja vienošanos?</p><p class="limit">Novērotāja vērtējums var būt subjektīvs.</p></div>
-            <div class="rule"><span class="label">02</span><h3>Klienta<br>pieredze</h3><p>Vai konsultācija bija saprotama un noderīga?</p><p class="limit">Ne visi klienti izsaka savu vērtējumu.</p></div>
-            <div class="rule"><span class="label">03</span><h3>Turpmākā<br>sadarbība</h3><p>Vai klients atgriežas vai pērk atkārtoti?</p><p class="limit">Rīcību ietekmē arī cena un pieejamība.</p></div>
-          </div>
-          <p class="takeaway">Pirkums rāda rezultātu, bet vēl neizskaidro kontakta kvalitāti.</p>
+        <section class="canvas digital-slide">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Digitālā aktivitāte vēl neizskaidro pieredzi</h2>
+          <table class="body comparison digital-table">
+            <thead><tr><th>Ko sistēma fiksē?</th><th>Ko tas ļauj pētīt?</th><th>Ko vēl nezinām?</th></tr></thead>
+            <tbody>
+              <tr><th>E-pasta atvēršanu</th><td>Ziņas sasniedzamību un iespējamu uzmanību</td><td>Atvēršanu var radīt arī privātuma vai drošības rīki</td></tr>
+              <tr><th>Klikšķi uz saites</th><td>Interesi par piedāvājuma detaļām</td><td>Vai klikšķis ir cilvēka darbība un ko viņš domāja</td></tr>
+              <tr><th>Klienta atbildi</th><td>Konkrētu jautājumu, iebildumu vai atteikumu</td><td>Jāizlasa saturs, ne tikai jāsaskaita atbildes</td></tr>
+              <tr><th>Pasūtījumu</th><td>Darījuma iznākumu</td><td>Kādu lomu spēlēja konsultācija, cena un citi faktori</td></tr>
+            </tbody>
+          </table>
+          <p class="takeaway">Praktiska nianse: Mailchimp norāda, ka automātiska aktivitāte var palielināt atvēršanas un klikšķu rādītājus.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Novērtēšana, aptuveni 0:55</span>
-        <p>Šeit savienojam darba novērtēšanas pieejas. Pārdevēja rīcību var novērot, klienta pieredzi noskaidrot ar jautājumiem, bet turpmāko sadarbību analizēt datos. Katram skatījumam ir ierobežojumi. Divi novērotāji var atšķirīgi uztvert atsaucību, tāpēc vajadzīgi konkrēti kritēriji. Klienta vērtējums var palikt neizteikts. Atkārtots pirkums var būt izdevīgas cenas rezultāts. Autoru skatījumā šo avotu salīdzinājums dod pamatotāku izpratni nekā viens kopējais vērtējums. Nākamie slaidi parāda, kāpēc arī ērti iegūstams skaitlis prasa interpretāciju.</p>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:45</span>
+        <p>Digitālos kanālos darbības var reģistrēt precīzāk nekā klātienes iespaidus, taču interpretācija joprojām ir vajadzīga. Mailchimp dokumentācija skaidro, ka drošības pārbaudes, saišu priekšskatījumi un privātuma funkcijas var radīt atvēršanas vai klikšķu notikumus pirms paša saņēmēja. Tātad skaitītājs var būt precīzs attiecībā pret reģistrētu notikumu, bet notikums nav drošs cilvēka intereses pierādījums. Autoru skatījumā vairāk vērtības rodas, sasaistot aktivitāti ar atbildes saturu un turpmāko sarunu. Arī klusēšanai ir vairāki iespējamie skaidrojumi. Praktiski analizētu, vai uz piedāvājumu saņemtie jautājumi atkārtojas, vai klientiem trūkst kādas detaļas un vai vienošanās tiek izpildītas. Datu ievākšanai jāatbilst piemērojamām prasībām.</p>
+            <div class="sources"><strong>Avoti</strong>
+              <a href="https://mailchimp.com/help/about-bot-activity/" target="_blank" rel="noopener noreferrer">Mailchimp. About Bot Activity and Bot Filtering</a>
+              <a href="https://mailchimp.com/help/about-open-and-click-rates/" target="_blank" rel="noopener noreferrer">Mailchimp. About Open and Click Rates</a>
+            </div>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 15: Aptauja atspoguļo tos, kuri atbild
+         SLAIDS 09: Ko var pārbaudīt pašā kontaktā?
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-15" data-title="Aptauja atspoguļo tos, kuri atbild" data-duration="65" aria-label="15. Aptauja atspoguļo tos, kuri atbild">
+    <article class="slide" id="slide-9" data-title="Ko var pārbaudīt pašā kontaktā?" data-duration="85" aria-label="9. Ko var pārbaudīt pašā kontaktā?">
       <div class="frame">
-        <section class="canvas survey">
-          <p class="kicker">Novērtēšana</p>
-          <h2>Aptauja atspoguļo tos, kuri atbild</h2>
+        <section class="canvas audit-slide">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Ko var pārbaudīt pašā kontaktā?</h2>
+          <table class="body comparison audit-table">
+            <thead><tr><th>Prasība</th><th>Novērojama rīcība vai ieraksts</th></tr></thead>
+            <tbody>
+              <tr><th>Vajadzības izpratne</th><td>Pārdevējs precizē vajadzību un saista ar to piedāvājumu</td></tr>
+              <tr><th>Saprotams skaidrojums</th><td>Atbild uz jautājumu un pārbauda, vai klients sapratis</td></tr>
+              <tr><th>Izvēles brīvība</th><td>Reaģē uz atteikumu un dod iespēju salīdzināt alternatīvas</td></tr>
+              <tr><th>Vienošanās izpilde</th><td>Atbilde vai darbība notiek solītajā laikā</td></tr>
+            </tbody>
+          </table>
+          <p class="opinion inline-opinion"><strong>Autoru viedoklis:</strong> fiksēts sarunas ilgums vai jautājumu skaits var mudināt izpildīt formu. Jāvērtē rīcības noderīgums klientam.</p>
+          <span class="page-number number" aria-hidden="true"></span>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes">
+        <h3>Runātāja piezīmes</h3>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:25</span>
+        <p>Lai kontaktu vērtētu, vispirms nepieciešami kritēriji, kurus varam sasaistīt ar konkrētu rīcību. Atsaucība ir plašs iespaids. Precīzāk varam pateikt, vai pārdevējs atbildēja uz jautājumu, noskaidroja nosacījumus un nosūtīja solīto informāciju. Vienlaikus vajadzību izpratni nevar pilnībā pierādīt ar uzdoto jautājumu skaitu. Pārdevējs var formāli pajautāt un atbildi neizmantot. Arī pieklājīgu toni dažādi vērtētāji var uztvert atšķirīgi. Autoru ieskatā novērojumā jāapraksta darbība un tās konteksts, bet klientam jājautā par palīdzības noderīgumu. Tādējādi novērojums, CRM izpildes dati un klienta vērtējums papildina cits citu, saglabājot apziņu par subjektivitāti.</p>
+            <div class="sources"><strong>Avoti</strong>
+              <a href="https://doi.org/10.1016/j.jbusres.2019.04.048" target="_blank" rel="noopener noreferrer">Itani, Goad un Jaramillo (2019). Building customer relationships while achieving sales performance results: Is listening the holy grail of sales?</a>
+              <a href="https://doi.org/10.2307/3172551" target="_blank" rel="noopener noreferrer">Spiro un Weitz (1990). Adaptive Selling: Conceptualization, Measurement, and Nomological Validity</a>
+            </div>
+      </aside>
+    </article>
+
+    <!-- =========================================================
+         SLAIDS 10: Ko smaidiņš pasaka pie izejas?
+         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
+         data-duration ir orientējošais laiks sekundēs.
+         ========================================================= -->
+    <article class="slide" id="slide-10" data-title="Ko smaidiņš pasaka pie izejas?" data-duration="105" aria-label="10. Ko smaidiņš pasaka pie izejas?">
+      <div class="frame">
+        <section class="canvas smiley-practice">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Ko smaidiņš pasaka pie izejas?</h2>
+          <div class="body feedback">
+            <div class="terminal">
+              <span class="label">Ilustratīvs četru pogu paraugs</span>
+              <h3>Kā vērtējat<br>savu pieredzi?</h3>
+              <div class="faces four-faces" aria-label="Četri vērtējumi no ļoti neapmierināta līdz ļoti apmierinātam">
+                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M22 58 Q40 34 58 58"/></svg>
+                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M24 54 Q40 43 56 54"/></svg>
+                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M24 48 Q40 60 56 48"/></svg>
+                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M22 45 Q40 69 58 45"/></svg>
+              </div>
+              <p class="small">Īsa darbība uzreiz pēc pieredzes. Rezultātu var skatīt pēc vietas un laika.</p>
+            </div>
+            <div class="smiley-cases">
+              <div><h3>IKEA kafejnīca</h3><p>Vērtē ēdināšanas pieredzi, nevis konkrēta pārdevēja darbu.</p><span class="small">Dokumentēts piemērs Sidnejā, 2017.</span></div>
+              <div><h3>Publiska tualete</h3><p>Tīrības vērtējums var palīdzēt noteikt, kad vajadzīga pārbaude.</p></div>
+            </div>
+          </div>
+          <p class="takeaway">Autoru vērtējums: īss formāts mazina piepūli. Konkrēts jautājums palīdz izvēlēties, ko pārbaudīt.</p>
+          <span class="page-number number" aria-hidden="true"></span>
+        </section>
+      </div>
+      <aside class="notes" aria-label="Runātāja piezīmes">
+        <h3>Runātāja piezīmes</h3>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:45</span>
+        <p>Šādi termināļi ir konkrēts prakses piemērs, nevis tikai iedomāta anketas alternatīva. Gregs Moubrijs 2017. gadā apraksta četru pogu HappyOrNot paneli IKEA kafejnīcā Sidnejā. Tas pamato konkrētu novērojumu, nevis apgalvojumu par visiem IKEA veikaliem. HappyOrNot savukārt apraksta tualešu vērtēšanu ar vietas un laika datiem un signāliem pārbaudei. Mūsu vērtējums: īsa darbība var būt piemērota vietai, kur cilvēks negrib aizkavēties. Tomēr nozīmīgs ir jautājums. Kafejnīcas kopējo pieredzi ietekmē ēdiens un gaidīšana, bet tualetes tīrības jautājums šaurāk norāda, ko pārbaudīt. Konsultācijas kvalitātei būtu vajadzīgs atbilstošs jautājums. Terminālis nenosaka neapmierinātības iemeslu un neaizstāj situācijas pārbaudi.</p>
+            <div class="sources"><strong>Avoti</strong>
+              <a href="https://gregmowbray.com/ikeas-approach-measuring-performance/" target="_blank" rel="noopener noreferrer">Greg Mowbray (2017). IKEA’s approach to measuring performance</a>
+              <a href="https://www.happy-or-not.com/en/use-cases/services/restrooms/" target="_blank" rel="noopener noreferrer">HappyOrNot. Restroom feedback system for consistent cleanliness</a>
+            </div>
+      </aside>
+    </article>
+
+    <!-- =========================================================
+         SLAIDS 11: Anketai jāatbild uz konkrētu jautājumu
+         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
+         data-duration ir orientējošais laiks sekundēs.
+         ========================================================= -->
+    <article class="slide" id="slide-11" data-title="Anketai jāatbild uz konkrētu jautājumu" data-duration="80" aria-label="11. Anketai jāatbild uz konkrētu jautājumu">
+      <div class="frame">
+        <section class="canvas survey practical-survey">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Anketai jāatbild uz konkrētu jautājumu</h2>
           <div class="body two">
             <div>
-              <span class="label">Jautājums maina vērtējuma tvērumu</span>
-              <blockquote>“Kā jums patika<br>apmeklējums?”</blockquote>
-              <p class="small">Cena, preču klāsts, gaidīšana un konsultācija.</p>
-              <blockquote class="quote-small accent">“Vai konsultācija palīdzēja izvēlēties?”</blockquote>
-              <p class="small">Konkrētāks jautājums par pārdevēja ieguldījumu.</p>
+              <span class="label">Autoru piedāvāts īsas aptaujas paraugs</span>
+              <ol class="survey-questions">
+                <li>Vai saņēmāt konsultāciju?</li>
+                <li>Vai tā palīdzēja pieņemt lēmumu?</li>
+              </ol>
+              <p class="small" style="margin-top:24px">Brīvprātīgs komentārs:<br>“Kas palīdzēja vai pietrūka?”</p>
             </div>
             <div class="pitfalls">
-              <div><h3>Kas izvēlas atbildēt?</h3><p>Atbildējušo pieredze var atšķirties no pārējo pieredzes.</p></div>
-              <div><h3>Kādā situācijā atbild?</h3><p>Gaidāma atbilžu apspriešana var ietekmēt pausto kritiku.</p></div>
-              <div><h3>Ko no tā nevar secināt?</h3><p>Neatbildēšana vēl nenozīmē apmierinātību.</p></div>
+              <div><h3>Atbild tikai daļa klientu</h3><p>Neatbildējušo pieredze paliek nezināma.</p></div>
+              <div><h3>Situācija ietekmē atbildi</h3><p>Darbinieka klātbūtnē var būt grūtāk kritizēt.</p></div>
+              <div><h3>Jautājuma tvērums ir svarīgs</h3><p>Veikala kopvērtējums neizolē konsultācijas ietekmi.</p></div>
             </div>
           </div>
+          <p class="takeaway">Autoru pieeja: īsi, brīvprātīgi un patstāvīgi. Īsāks formāts pats par sevi negarantē patiesākas atbildes.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Novērtēšana, aptuveni 1:05</span>
-        <p>Darba sākotnējā ideja bija, ka neapmierināti klienti var būt motivētāki izteikties. Tā ir iespējama situācija, bet to nevar attiecināt uz visām aptaujām. Cho un līdzautoru pētījums aplūko klientu izvēlīgumu vērtējumu sniegšanā. Mukherjee un līdzautori analizē, kā gaidāma mijiedarbība ar uzņēmumu ietekmē pausto apmierinātību. Praktiski jāskatās, kam jautājumu uzdeva, cik cilvēku atbildēja un kādos apstākļos. Arī jautājuma formulējums nosaka, vai vērtējam visu veikalu vai konkrēto konsultāciju. Augsts apmierinātības vērtējums bez šī konteksta vēl nav pilns kvalitātes pierādījums.</p>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:20</span>
+        <p>Smaidiņš dod ātru signālu, bet aptauja ļauj precizēt pieredzi. Paraugā vispirms nošķiram, vai konsultācija vispār saņemta, un tikai tad jautājam par tās palīdzību lēmumā. Ja nav konsultācijas, otrā jautājuma nav. Atbildi var papildināt ar brīvprātīgu komentāru. Autoru ieskatā tas ir lietderīgāk par garu anketu, kuras mērķis nav skaidrs. Tomēr aptaujas īsums neatrisina atlases problēmu. Nav pamata uzskatīt, ka visās aptaujās piedalās tikai neapmierinātie, un arī klusēšana nepierāda apmierinātību. Pētījumi par vērtējumu sniegšanas izvēlīgumu un gaidāmu mijiedarbību ar uzņēmumu pamato piesardzīgu interpretāciju. Klientam jāvar atbildēt patstāvīgi, un uzņēmumam jāsaprot, ko tas ar atbildi darīs.</p>
             <div class="sources"><strong>Avoti</strong>
               <a href="https://doi.org/10.1016/j.ijresmar.2023.06.001" target="_blank" rel="noopener noreferrer">Cho, Aribarg un Manchanda (2023). Can firms benefit from integrating high-frequency survey measures with objective service quality data?</a>
               <a href="https://doi.org/10.1016/j.jretconser.2020.102379" target="_blank" rel="noopener noreferrer">Mukherjee, Burnham un King (2021). Anticipated firm interaction can bias expressed customer satisfaction</a>
@@ -940,73 +863,31 @@ dialog p { font-size: 16px; line-height: 1.55; }
     </article>
 
     <!-- =========================================================
-         SLAIDS 16: Īss vērtējums dod signālu, bet ne iemeslu
+         SLAIDS 12: Atgriešanās iemesls jānoskaidro atsevišķi
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-16" data-title="Īss vērtējums dod signālu, bet ne iemeslu" data-duration="60" aria-label="16. Īss vērtējums dod signālu, bet ne iemeslu">
+    <article class="slide" id="slide-12" data-title="Atgriešanās iemesls jānoskaidro atsevišķi" data-duration="65" aria-label="12. Atgriešanās iemesls jānoskaidro atsevišķi">
       <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Novērtēšana</p>
-          <h2>Īss vērtējums dod signālu, bet ne iemeslu</h2>
-          <div class="body feedback">
-            <div class="terminal" aria-label="Ilustratīvs īsas aptaujas paraugs">
-              <span class="label">Ilustratīvs aptaujas paraugs</span>
-              <h3>Vai konsultācija<br>bija noderīga?</h3>
-              <div class="faces" aria-label="Negatīvs, neitrāls un pozitīvs vērtējums">
-                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M24 55 Q40 39 56 55"/></svg>
-                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M24 51 H56"/></svg>
-                <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="28" cy="30" r="1.5"/><circle cx="52" cy="30" r="1.5"/><path d="M24 46 Q40 64 56 46"/></svg>
-              </div>
-              <p class="skip">Konsultāciju nesaņēmu</p>
-            </div>
-            <div class="limits rule">
-              <h3>Mazāka piepūle klientam</h3>
-              <p>Atbildi var sniegt uzreiz un patstāvīgi.</p>
-              <h3 style="margin-top:28px">Joprojām trūkst skaidrojuma</h3>
-              <p>Nezinām, ko klients tieši novērtēja un kāpēc.</p>
-              <p class="small">Papildināt ar brīvprātīgu komentāru vai konkrētas situācijas novērojumu.</p>
-            </div>
-          </div>
-          <p class="takeaway">Īsāks formāts nav automātiski patiesāks vai reprezentatīvāks.</p>
+        <section class="canvas return-slide">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Atgriešanās iemesls jānoskaidro atsevišķi</h2>
+          <table class="body comparison return-table">
+            <thead><tr><th>Novērojums</th><th>Iespējamie skaidrojumi</th><th>Ko pārbaudīt?</th></tr></thead>
+            <tbody>
+              <tr><th>Reģistrējas lojalitātes kartei</th><td>Plāno atgriezties vai vēlas atlaidi</td><td>Vai programmu pēc tam izmanto</td></tr>
+              <tr><th>Veic atkārtotu pirkumu</th><td>Laba pieredze, cena vai ērta atrašanās vieta</td><td>Vai klienta vērtējums saskan ar rīcību</td></tr>
+              <tr><th>Ilgi neatgriežas</th><td>Neapmierinātība vai nav vajadzības pirkt</td><td>Preces raksturu un piemērotu novērošanas laiku</td></tr>
+            </tbody>
+          </table>
+          <p class="takeaway">Pēc auto vai matrača iegādes drīzs atkārtots pirkums būtu vājš konsultācijas kvalitātes kritērijs.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Novērtēšana, aptuveni 1:00</span>
-        <p>Planšete ar smaidiņiem ir mūsu darbā apspriests iespējamais risinājums klienta piepūles mazināšanai. Tā nav mūsu veikta eksperimenta rezultāts. Precīzs jautājums par konsultāciju var palīdzēt sašaurināt vērtējumu, bet klientam jābūt iespējai norādīt, ka konsultācijas nebija, vai vispār nepiedalīties. Pārdevēja tieša klātbūtne vērtēšanas brīdī var sarežģīt kritikas izteikšanu. Tāpēc autori ierosina iespēju atbildēt patstāvīgi. Vairāk atbilžu joprojām negarantē visu klientu pārstāvniecību. Šādu signālu izmantojam, lai izvēlētos, ko pārbaudīt tālāk.</p>
-            <div class="sources"><strong>Avoti</strong>
-              <a href="https://doi.org/10.1016/j.ijresmar.2023.06.001" target="_blank" rel="noopener noreferrer">Cho, Aribarg un Manchanda (2023). Can firms benefit from integrating high-frequency survey measures with objective service quality data?</a>
-              <a href="https://doi.org/10.1016/j.jretconser.2020.102379" target="_blank" rel="noopener noreferrer">Mukherjee, Burnham un King (2021). Anticipated firm interaction can bias expressed customer satisfaction</a>
-            </div>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 17: Lojalitātes karte neizskaidro atgriešanos
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-17" data-title="Lojalitātes karte neizskaidro atgriešanos" data-duration="55" aria-label="17. Lojalitātes karte neizskaidro atgriešanos">
-      <div class="frame">
-        <section class="canvas loyalty">
-          <p class="kicker">Novērtēšana</p>
-          <h2>Lojalitātes karte neizskaidro atgriešanos</h2>
-          <div class="body three">
-            <div><span class="label">Reģistrācija</span><h3>Klients pievienojas</h3><p>Plāno atgriezties vai vēlas tūlītēju atlaidi.</p></div>
-            <div><span class="label">Izmantošana</span><h3>Programmu lieto</h3><p>Svarīgi nošķirt aktīvu lietojumu no kartes esamības.</p></div>
-            <div><span class="label">Atkārtots pirkums</span><h3>Klients atgriežas</h3><p>Iemesls var būt arī cena, atrašanās vieta vai klāsts.</p></div>
-          </div>
-          <p class="motives"><strong>Arī atteikšanās ir izpētāms signāls.</strong><br>Neskaidri ieguvumi, sarežģīta reģistrācija vai nevēlēšanās sniegt datus.</p>
-          <p class="takeaway">Programmai var pievienoties klienti, kuri jau iepriekš bijuši lojāli.</p>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Novērtēšana, aptuveni 0:55</span>
-        <p>Lojalitātes programma ļauj analizēt vairākus atšķirīgus soļus. Mūsu sākotnējais pieņēmums bija, ka pievienošanās var norādīt uz plānu atgriezties. Taču līdzīgu rīcību var radīt tūlītēja atlaide. Leenheer un līdzautoru pētījumā būtiska ir klientu pašatlase: programmā var iestāties cilvēki, kuri jau ir lojāli. Tāpēc dalībnieku atšķirīgo uzvedību nevar pilnībā piedēvēt programmai vai pārdevējam. Arī zema dalība prasa noskaidrot iemeslu, nevis uzreiz secināt sliktu apkalpošanu. Programmas dati ir labs papildinājums konkrētākai informācijai par klienta pieredzi.</p>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:05</span>
+        <p>Turpmākā rīcība papildina pausto vērtējumu, bet neizskaidro pati sevi. Lojalitātes kartei var pievienoties atlaides dēļ, un tai var pievienoties arī jau iepriekš lojāls klients. Leenheer un līdzautoru pētījumā pašatlase ir svarīgs ierobežojums programmas ietekmes interpretācijā. Atgriešanos var veicināt atrašanās vieta vai cena, bet neatgriešanos var skaidrot reta vajadzība pēc preces. Auto vai matrača piemērs parāda, kāpēc novērošanas laiks jāpielāgo kategorijai. Autoru ieskatā šie dati ir vērtīgi, lai pamanītu izpētāmu atšķirību, tomēr pārdevēja ieguldījuma izpratnei tie jāsalīdzina ar sarunas informāciju un klienta pieredzi.</p>
             <div class="sources"><strong>Avoti</strong>
               <a href="https://doi.org/10.1016/j.ijresmar.2006.10.005" target="_blank" rel="noopener noreferrer">Leenheer, van Heerde, Bijmolt un Smidts (2007). Do loyalty programs really enhance behavioral loyalty? An empirical analysis accounting for self-selecting members</a>
             </div>
@@ -1014,90 +895,68 @@ dialog p { font-size: 16px; line-height: 1.55; }
     </article>
 
     <!-- =========================================================
-         SLAIDS 18: Rādītājs ir jāpielāgo pirkuma raksturam
+         SLAIDS 13: Ko pēc datu salīdzināšanas mainīt?
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-18" data-title="Rādītājs ir jāpielāgo pirkuma raksturam" data-duration="45" aria-label="18. Rādītājs ir jāpielāgo pirkuma raksturam">
+    <article class="slide" id="slide-13" data-title="Ko pēc datu salīdzināšanas mainīt?" data-duration="85" aria-label="13. Ko pēc datu salīdzināšanas mainīt?">
       <div class="frame">
-        <section class="canvas context">
-          <p class="kicker">Novērtēšana</p>
-          <h2>Rādītājs ir jāpielāgo pirkuma raksturam</h2>
-          <p class="intro">Darba piemēri par reti iegādājamām precēm</p>
-          <div class="body two">
-            <div class="rule"><h3>Automašīna</h3><p>Īsā laikā atkārtots auto pirkums maz pasaka par iepriekšējo konsultāciju.</p><p class="result">Var vērtēt turpmāku konsultāciju vai atgriešanos uz apkopi.</p></div>
-            <div class="rule"><h3>Matracis</h3><p>Apmierinātam klientam jauns matracis var nebūt vajadzīgs ilgu laiku.</p><p class="result">Var noskaidrot konsultācijas palīdzību izvēlē un atbalsta vajadzību.</p></div>
-          </div>
-          <p class="takeaway">Augsta iesaiste izvēlē un reta iegāde ir atšķirīgi aspekti.</p>
+        <section class="canvas action-slide">
+          <p class="kicker">04 Novērtēt un uzlabot</p>
+          <h2>Ko pēc datu salīdzināšanas mainīt?</h2>
+          <p class="intro">Autoru piedāvāta izvērtēšanas loģika, nevis izmērīti uzņēmuma rezultāti</p>
+          <table class="body comparison action-table">
+            <thead><tr><th>Ja redzam šādu situāciju…</th><th>…ko būtu lietderīgi pārbaudīt?</th></tr></thead>
+            <tbody>
+              <tr><th>Kritiska atsauksme un CRM kavēts atbildes termiņš</th><td>Saziņas turpinājumu un atbildību par solījumu izpildi</td></tr>
+              <tr><th>Daudz klikšķu, bet klienti atkārtoti jautā par cenu</th><td>Automātisko aktivitāti un cenas skaidrību piedāvājumā</td></tr>
+              <tr><th>Zems vērtējums konkrētā vietā un laikā</th><td>Rindu, pieejamo palīdzību vai citus apstākļus uz vietas</td></tr>
+            </tbody>
+          </table>
+          <p class="takeaway">Pēc izmaiņas atkārto vērtējumu salīdzināmos apstākļos un pārbauda, kas patiesībā uzlabojies.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Novērtēšana, aptuveni 0:45</span>
-        <p>Vienā preču kategorijā atkārtots pirkums ir sagaidāms ātri, citā var paiet gadi. Tāpēc vienāds novērošanas periods var radīt maldīgu iespaidu par pārdevēja darbu. Darbā auto un matracis izmantoti kā ilustrācijas šai problēmai. Nav pamata gaidīt drīzu identiskas preces iegādi. Jāmeklē konkrētajai sadarbībai piemērotāks rādītājs. Arī apkope pati par sevi nav tīrs konsultācijas kvalitātes mērījums, tāpēc saglabājam vairāku datu avotu pieeju.</p>
+        <span class="note-time">04 Novērtēt un uzlabot, aptuveni 1:25</span>
+        <p>Šeit parādām, kā teorētiska prasība un savāktie dati kļūst par praktisku rīcību. Tabulā ir nosacījumu piemēri, nevis mūsu iegūti uzņēmuma mērījumi. Ja kritiska atsauksme sakrīt ar kavētu atbildi, ir konkrēts pamats pārbaudīt turpinājuma organizēšanu. Ja saites atver, bet jautājums par cenu atkārtojas, jāpārbauda gan aktivitātes izcelsme, gan piedāvājuma saprotamība. Slikts vērtējums noteiktā vietā un laikā aicina apskatīt apstākļus, nevis automātiski vainot vienu darbinieku. Izvēloties uzlabojumu, nosakām, ko mainīsim un pēc kā vērtēsim iznākumu. Vēlāk jāsalīdzina līdzīgi periodi un jāņem vērā citi mainījušies apstākļi. Autoru ieskatā novērtēšanas jēga ir pamatot šādu rīcību, nevis tikai uzkrāt atzīmes.</p>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 19: Situācija nosaka rīcību un tās vērtējumu
+         SLAIDS 14: Kādas prasības veido veiksmīga kontakta pamatu?
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-19" data-title="Situācija nosaka rīcību un tās vērtējumu" data-duration="75" aria-label="19. Situācija nosaka rīcību un tās vērtējumu">
+    <article class="slide" id="slide-14" data-title="Kādas prasības veido veiksmīga kontakta pamatu?" data-duration="65" aria-label="14. Kādas prasības veido veiksmīga kontakta pamatu?">
       <div class="frame">
-        <section class="canvas ">
-          <p class="kicker">Kopējais modelis</p>
-          <h2>Situācija nosaka rīcību un tās vērtējumu</h2>
-          <div class="body model" aria-label="Autoru piedāvātais kontakta izvērtēšanas modelis">
-            <div><span class="n">01</span><section><h3>Noskaidrot situāciju</h3><p>Vajadzība, zināšanas, loma pirkumā un saziņas pieļaujamība.</p></section></div>
-            <div><span class="n">02</span><section><h3>Izvēlēties rīcību</h3><p>Piemērots kanāls, iesaistes apjoms un pamatots skaidrojums.</p></section></div>
-            <div><span class="n">03</span><section><h3>Pārbaudīt reakciju un izpildi</h3><p>Vai klients saprata? Vai vienojāmies par turpinājumu un izpildījām solīto?</p></section></div>
-            <div><span class="n">04</span><section><h3>Salīdzināt pierādījumus</h3><p>Novērotā rīcība, klienta vērtējums un turpmākā sadarbība.</p></section></div>
-            <p class="feedback-loop">Noskaidrotais palīdz pielāgot nākamo kontaktu.</p>
-          </div>
-          <span class="page-number number" aria-hidden="true"></span>
-        </section>
-      </div>
-      <aside class="notes" aria-label="Runātāja piezīmes">
-        <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Kopējais modelis, aptuveni 1:15</span>
-        <p>Modelis apvieno teoriju un praksē apspriestos šķēršļus. Pirms saziņas noskaidrojam situāciju, tostarp tās tiesiskās robežas. Tad izvēlamies pieeju un pārbaudām, kā uz to reaģē klients. Saruna turpinās ar vienošanās izpildi, un vērtējumam izmantojam vairākus pierādījumus. Ja klients atsakās no palīdzības, pārbaudām uzrunas brīdi. Ja atsauksmes ir labas, bet sadarbība neturpinās, aplūkojam arī pirkuma nepieciešamību un piedāvājumu. Šī ir autoru atziņu sintēze. Modelis nav atsevišķi empīriski pārbaudīta kvalitātes skala vai automātiska recepte visām situācijām.</p>
-      </aside>
-    </article>
-
-    <!-- =========================================================
-         SLAIDS 20: Ko tas nozīmē pārdevēja darbā?
-         Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
-         data-duration ir orientējošais laiks sekundēs.
-         ========================================================= -->
-    <article class="slide" id="slide-20" data-title="Ko tas nozīmē pārdevēja darbā?" data-duration="55" aria-label="20. Ko tas nozīmē pārdevēja darbā?">
-      <div class="frame">
-        <section class="canvas dark">
+        <section class="canvas dark requirements-slide">
           <p class="kicker">Secinājumi</p>
-          <h2>Ko tas nozīmē pārdevēja darbā?</h2>
-          <ol class="conclusions">
-            <li><span class="n">01</span><p>Saziņas iespējas jāvērtē kopā ar klienta gatavību un tiesiskajām prasībām.</p></li>
-            <li><span class="n">02</span><p>Pieeju pielāgo pēc klienta atbildēm un konkrētās situācijas.</p></li>
-            <li><span class="n">03</span><p>Kontakta kvalitāti parāda arī turpinājums un solītā izpilde.</p></li>
-            <li><span class="n">04</span><p>Rādītāji palīdz uzdot precīzākus jautājumus par klienta pieredzi.</p></li>
+          <h2>Kādas prasības veido veiksmīga kontakta pamatu?</h2>
+          <ol class="conclusions compact-conclusions">
+            <li><span class="n">01</span><p><strong>Pamatota uzruna.</strong> Pieļaujama saziņa un klientam piemērots brīdis.</p></li>
+            <li><span class="n">02</span><p><strong>Noderīga palīdzība.</strong> Noskaidrota vajadzība, saprotams skaidrojums un brīva izvēle.</p></li>
+            <li><span class="n">03</span><p><strong>Uzticams turpinājums.</strong> Saglabāta vienošanās, atbildīgais un izpildīts solījums.</p></li>
+            <li><span class="n">04</span><p><strong>Pamatots vērtējums.</strong> Rīcību, klienta pieredzi un rezultātus salīdzina kopā.</p></li>
           </ol>
+          <p class="takeaway">Autoru viedoklis: pārdevējam jāpalīdz klientam izlemt, respektējot arī atteikumu.</p>
           <span class="page-number number" aria-hidden="true"></span>
         </section>
       </div>
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
-        <span class="note-time">Secinājumi, aptuveni 0:55</span>
-        <p>Mūsu galvenais secinājums ir, ka kontakta kvalitāte veidojas visā sadarbībā. Teorija dod orientieri, bet konkrētā situācija nosaka, kā to lietot. Pārdevējam jāspēj ievērot saziņas robežas, precizēt savu izpratni un organizēt turpinājumu. Savukārt uzņēmumam jāvērtē ne vien pirkumi vai vidējā atzīme, bet arī tas, ko pārdevējs izdarīja un kā klients to uztvēra. Praktiskās analīzes vērtība ir spēja pamatot nākamo uzlabojumu un atzīt, ko pieejamā informācija vēl neļauj droši secināt.</p>
+        <span class="note-time">Secinājumi, aptuveni 1:05</span>
+        <p>Mūsu secinājumi atgriežas pie procesa četriem blokiem. Lai kontakts varētu būt veiksmīgs, vajadzīga pamatota un situācijai atbilstoša uzruna. Sarunā svarīgi saistīt piedāvājumu ar noskaidroto vajadzību un saglabāt klienta izvēles iespēju. Pēc sarunas izšķiroša ir vienošanās izpilde, ko atbalsta pārskatāma informācijas uzskaite. Savukārt kvalitāti vērtē, salīdzinot dažādus pierādījumus un to ierobežojumus. Mūsu viedoklis: pārmērīga procesa kontrolēšana var kaitēt attiecībām. Pārdevēja profesionalitāti labāk parāda noderīga palīdzība un atbildība par solīto. Pirkums ir svarīgs uzņēmuma rezultāts, bet kontakta vērtējums ietver arī to, kā klients līdz lēmumam nonācis un vai sadarbībai var uzticēties.</p>
       </aside>
     </article>
 
     <!-- =========================================================
-         SLAIDS 21: Paldies par uzmanību!
+         SLAIDS 15: Paldies par uzmanību!
          Labojiet tekstu .canvas blokā, stāstījumu .notes blokā.
          data-duration ir orientējošais laiks sekundēs.
          ========================================================= -->
-    <article class="slide" id="slide-21" data-title="Paldies par uzmanību!" data-duration="10" aria-label="21. Paldies par uzmanību!">
+    <article class="slide" id="slide-15" data-title="Paldies par uzmanību!" data-duration="10" aria-label="15. Paldies par uzmanību!">
       <div class="frame">
         <section class="canvas blue thanks">
           <h2>Paldies<br>par uzmanību!</h2>
@@ -1109,7 +968,7 @@ dialog p { font-size: 16px; line-height: 1.55; }
       <aside class="notes" aria-label="Runātāja piezīmes">
         <h3>Runātāja piezīmes</h3>
         <span class="note-time">Noslēgums, aptuveni 0:10</span>
-        <p>Paldies par uzmanību! Esam gatavi jautājumiem par konkrētajām situācijām un to, kā pamatoti vērtēt klienta un pārdevēja kontaktu.</p>
+        <p>Paldies par uzmanību! Esam gatavi jautājumiem par praktiskajiem piemēriem un par to, kā pamatoti vērtēt klienta un pārdevēja kontaktu.</p>
       </aside>
     </article>
   </main>
@@ -1137,7 +996,7 @@ dialog p { font-size: 16px; line-height: 1.55; }
   <dialog id="outline" aria-labelledby="outline-title"><div class="dialog-top"><h2 id="outline-title">Prezentācijas saturs</h2><button class="close" data-close="outline" aria-label="Aizvērt saturu">Aizvērt</button></div><ol id="outline-list" class="outline-list"></ol></dialog>
   <dialog id="help" aria-labelledby="help-title"><div class="dialog-top"><h2 id="help-title">Vadība un PDF</h2><button class="close" data-close="help" aria-label="Aizvērt palīdzību">Aizvērt</button></div>
     <dl class="help-grid"><dt>← / → / atstarpe</dt><dd>Pārslēgt slaidu</dd><dt>Home / End</dt><dd>Pirmais / pēdējais slaids</dd><dt>P</dt><dd>Prezentēšana / visu slaidu pārskats</dd><dt>N / F / G</dt><dd>Piezīmes / pilnekrāns / saturs</dd><dt>T / R</dt><dd>Sākt vai apturēt / atiestatīt taimeri</dd><dt>B</dt><dd>Aptumšot ekrānu</dd><dt>Esc</dt><dd>Aizvērt dialogu vai atgriezties pārskatā</dd></dl>
-    <div class="help-bottom"><p>Plānotais stāstījums: <strong id="planned">19:40</strong>. Avotu saites atrodas runātāja piezīmēs. Telefonā slaidus var pārslēgt arī ar horizontālu vilcienu.</p><p style="margin-top:12px">Poga <strong>PDF</strong> atver pārlūka drukāšanu. Izvēlies <strong>Saglabāt kā PDF</strong> un izslēdz drukas galvenes un kājenes. Katram slaidam ir sava 16:9 lapa; piezīmes un vadība netiek drukāta.</p><button id="reset-timer" class="close" style="margin-top:18px">Atiestatīt taimeri</button></div>
+    <div class="help-bottom"><p>Plānotais stāstījums: <strong id="planned">18:45</strong>. Avotu saites atrodas runātāja piezīmēs. Telefonā slaidus var pārslēgt arī ar horizontālu vilcienu.</p><p style="margin-top:12px">Poga <strong>PDF</strong> atver pārlūka drukāšanu. Izvēlies <strong>Saglabāt kā PDF</strong> un izslēdz drukas galvenes un kājenes. Katram slaidam ir sava 16:9 lapa; piezīmes un vadība netiek drukāta.</p><button id="reset-timer" class="close" style="margin-top:18px">Atiestatīt taimeri</button></div>
   </dialog>
   <script>
 
